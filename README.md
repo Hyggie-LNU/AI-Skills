@@ -1,0 +1,15 @@
+# AI Skills
+
+本工作区用于创建、书写、完善和更新 AI skills。
+
+## find-skills
+
+在用户询问有没有能完成某项任务的现成 skill 时使用。它会搜索 skills.sh 上的候选 skill，核对安装量、来源和仓库情况，再给出建议；未经确认不会擅自安装。
+
+## management
+
+管理本工作区中的全部 skill。可先查找可行方案、把方案或对话工作流写成 skill、自行新写、爬取链接并总结可做成的 skill、更新已有 skill、把指定 skill 复制到 Cursor 全局仓库启用，以及按某个 skill 检查 `.gitignore` 是否合理；不合理时先给出修改方案，等确认后再改。
+
+## ppt-master
+
+用来生成、重建、美化或改写可在 PowerPoint 里继续编辑的 PPTX。可根据 PDF、文档、图片、网页或文字做演示文稿，也可做模板填充、旁白、动画和课件类幻灯片。

@@ -1,0 +1,24 @@
+---
+description: 每次新增 skill 后，按名称字典序更新 README.md 中文说明
+alwaysApply: true
+---
+
+# README 技能说明
+
+每次在本工作区新增一个 skill 后，立刻更新根目录 `README.md`。
+
+- 为该 skill 增加一段中文说明，写清它是干什么用的。
+- 说明按 skill 名字的字典序排列。
+- 已有条目只改内容，不打乱顺序；删除 skill 时同步删掉对应说明。
+
+示例：
+
+```markdown
+## find-skills
+
+在用户询问有没有现成 skill 时，查找并评估可安装的 skill。
+
+## ppt-master
+
+根据资料生成、重建或美化可编辑的 PPTX 演示文稿。
+```

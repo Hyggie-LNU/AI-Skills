@@ -1,0 +1,51 @@
+# OS system files (macOS/Windows/Linux)
+.DS_Store
+.DS_Store?
+.AppleDouble
+.LSOverride
+Icon?
+._*
+.Spotlight-V100/
+.Trashes
+.fseventsd
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*~
+.nfs*
+.Trash-*
+.directory
+
+# Editor/IDE temporary and project-local files
+.vscode/
+.idea/
+*.swp
+*.swo
+*.swx
+*.tmp
+*.temp
+*.bak
+*.backup
+*.orig
+*.rej
+
+# Secrets; keep example env templates
+.env
+.env.*
+!.env.example
+
+# Root-only scratch media dumps
+/image*/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node
+node_modules/
+
+# ppt-master generated workspaces
+/projects/
