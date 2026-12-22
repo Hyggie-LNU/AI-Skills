@@ -13,3 +13,7 @@
 ## ppt-master
 
 用来生成、重建、美化或改写可在 PowerPoint 里继续编辑的 PPTX。可根据 PDF、文档、图片、网页或文字做演示文稿，也可做模板填充、旁白、动画和课件类幻灯片。
+
+## publishing-branch-failed
+
+在发布分支失败时使用，例如 `git push` 出现连接被重置或无法连上 GitHub。它会核对仓库状态、判断 Git 是否没走系统代理，再通过代理重试推送。
