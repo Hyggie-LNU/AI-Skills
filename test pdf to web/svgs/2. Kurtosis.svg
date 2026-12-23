@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" width="920" height="420" font-family="Arial, Helvetica, sans-serif">
+<rect width="920" height="420" fill="#ffffff"/>
+<line x1="40" y1="350" x2="760" y2="350" stroke="#12305a" stroke-width="2"/>
+<path d="M 70 350 C 160 350 250 258 400 252 C 550 258 640 350 730 350" fill="none" stroke="#7dcea0" stroke-width="2.8" stroke-linecap="round"/>
+<path d="M 150 350 C 230 350 310 158 400 148 C 490 158 570 350 650 350" fill="none" stroke="#7fadd4" stroke-width="2.8" stroke-linecap="round"/>
+<path d="M 250 350 C 310 350 360 48 400 38 C 440 48 490 350 550 350" fill="none" stroke="#e98b8b" stroke-width="2.8" stroke-linecap="round"/>
+<g font-size="17" font-weight="700">
+  <text x="48" y="78" fill="#5cb88a">Negative Kurtosis</text>
+  <text x="560" y="168" fill="#6a9bc4">Normal Distribution</text>
+  <text x="560" y="78" fill="#e07a7a">Positive Kurtosis</text>
+</g>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 380" width="1080" height="380" font-family="Arial, Helvetica, sans-serif">
+<rect width="1080" height="380" fill="#ffffff"/>
+<g fill="none" stroke="#12305a" stroke-width="2.6" stroke-linecap="round">
+  <path d="M 36 268 C 62 268 88 250 108 190 C 124 140 136 78 158 74 C 178 70 192 118 210 168 C 236 236 280 266 348 268"/>
+  <path d="M 392 268 C 448 268 492 128 540 112 C 588 128 632 268 688 268"/>
+  <path d="M 732 268 C 800 266 844 236 870 168 C 888 118 902 70 922 74 C 944 78 956 140 972 190 C 992 250 1018 268 1044 268"/>
+</g>
+<g stroke="#12305a" stroke-width="1.6">
+  <line x1="36" y1="268" x2="348" y2="268"/>
+  <line x1="392" y1="268" x2="688" y2="268"/>
+  <line x1="732" y1="268" x2="1044" y2="268"/>
+  <line x1="160" y1="36" x2="160" y2="268"/>
+  <line x1="176" y1="16" x2="176" y2="268"/>
+  <line x1="198" y1="48" x2="198" y2="268"/>
+  <line x1="540" y1="22" x2="540" y2="268" stroke-dasharray="5 4"/>
+  <line x1="882" y1="48" x2="882" y2="268"/>
+  <line x1="904" y1="16" x2="904" y2="268"/>
+  <line x1="920" y1="36" x2="920" y2="268"/>
+</g>
+<g font-size="15" fill="#1a1a1a">
+  <text x="154" y="32" text-anchor="end">Mode</text>
+  <text x="176" y="12" text-anchor="middle">Median</text>
+  <text x="204" y="44" text-anchor="start">Mean</text>
+  <text x="532" y="34" text-anchor="end">Mean</text>
+  <text x="532" y="52" text-anchor="end">Median</text>
+  <text x="532" y="70" text-anchor="end">Mode</text>
+  <text x="876" y="44" text-anchor="end">Mean</text>
+  <text x="904" y="12" text-anchor="middle">Median</text>
+  <text x="926" y="32" text-anchor="start">Mode</text>
+</g>
+<g font-size="18" font-weight="700" fill="#12305a" text-anchor="middle">
+  <text x="192" y="318">Positive</text>
+  <text x="192" y="340">Skew</text>
+  <text x="540" y="318">Symmetrical</text>
+  <text x="540" y="340">Distribution</text>
+  <text x="888" y="318">Negative</text>
+  <text x="888" y="340">Skew</text>
+</g>
+</svg>

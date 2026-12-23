@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>分布形状：偏度与峰度</title>
+  <style>
+    :root {
+      --paper: #f4efe2;
+      --ink: #1c2430;
+      --muted: #5c6570;
+      --line: #c9bda3;
+      --card: #fffdf6;
+      --accent: #b42318;
+      --blue: #1d4e89;
+      --green: #2f7d4a;
+      --gold: #c9842a;
+      --shadow: 0 10px 28px rgba(40, 32, 18, .08);
+      --fs: 17px;
+    }
+    html[data-theme="dark"] {
+      --paper: #1a1d22;
+      --ink: #ece7dc;
+      --muted: #b0b6be;
+      --line: #3a414c;
+      --card: #232830;
+      --accent: #ff8a7a;
+      --blue: #8cb4e8;
+      --green: #86d0a0;
+      --gold: #e0b15a;
+      --shadow: 0 10px 28px rgba(0, 0, 0, .28);
+    }
+    @media (prefers-color-scheme: dark) {
+      html:not([data-theme="light"]) {
+        --paper: #1a1d22;
+        --ink: #ece7dc;
+        --muted: #b0b6be;
+        --line: #3a414c;
+        --card: #232830;
+        --accent: #ff8a7a;
+        --blue: #8cb4e8;
+        --green: #86d0a0;
+        --gold: #e0b15a;
+        --shadow: 0 10px 28px rgba(0, 0, 0, .28);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { animation: none !important; transition: none !important; }
+    }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(90deg, rgba(180, 35, 24, .08) 0 28px, transparent 28px),
+        repeating-linear-gradient(transparent 0 31px, rgba(29, 78, 137, .08) 31px 32px),
+        var(--paper);
+      font: var(--fs)/1.65 "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+    }
+    .wrap { width: min(980px, calc(100% - 28px)); margin: 0 auto; padding: 18px 0 120px; }
+    header.app {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(10px);
+      background: color-mix(in srgb, var(--paper) 88%, transparent);
+      border-bottom: 1px solid var(--line);
+    }
+    .bar {
+      width: min(980px, calc(100% - 28px));
+      margin: 0 auto;
+      display: flex; gap: 8px; align-items: center; justify-content: space-between;
+      min-height: 56px;
+    }
+    .brand { font-weight: 700; letter-spacing: .04em; white-space: nowrap; }
+    .tools { display: flex; gap: 6px; flex-wrap: wrap; }
+    button, .btn {
+      min-height: 44px; min-width: 44px;
+      border: 1px solid var(--line); background: var(--card); color: var(--ink);
+      border-radius: 10px; padding: 0 12px; cursor: pointer; font: inherit;
+    }
+    button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+    h1, h2, h3 { font-family: "Kaiti SC", "STKaiti", KaiTi, "BiauKai", serif; line-height: 1.25; }
+    h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: .2em 0; }
+    h2 { font-size: 1.45rem; margin: 0 0 .4em; }
+    .kicker { color: var(--accent); font-weight: 700; letter-spacing: .12em; font-size: .82rem; }
+    .lead { font-size: 1.15rem; }
+    section, .quiz, .hero {
+      background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+      padding: 20px; margin: 18px 0; box-shadow: var(--shadow);
+    }
+    .scene-no { color: var(--muted); font-size: .85rem; }
+    figure { margin: 12px 0 0; }
+    figure svg, .lab svg, .orig svg { width: 100%; height: auto; display: block; }
+    figcaption, .note { color: var(--muted); font-size: .92rem; }
+    .lab { display: grid; gap: 12px; margin-top: 12px; }
+    .lab-panel {
+      border: 1px dashed var(--line); border-radius: 14px; padding: 12px; background: color-mix(in srgb, var(--paper) 70%, var(--card));
+    }
+    label.slider { display: grid; gap: 6px; }
+    input[type="range"] { width: 100%; accent-color: var(--blue); height: 44px; }
+    .readout { display: flex; gap: 10px; flex-wrap: wrap; }
+    .pill {
+      border-radius: 999px; padding: 6px 10px; background: color-mix(in srgb, var(--blue) 12%, var(--card));
+      border: 1px solid var(--line); font-variant-numeric: tabular-nums;
+    }
+    .guess { border-left: 4px solid var(--gold); padding: 8px 0 8px 12px; margin-top: 14px; }
+    .choices { display: flex; flex-wrap: wrap; gap: 8px; }
+    .reveal { margin-top: 8px; }
+    details { margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 8px; }
+    summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+    .cite {
+      cursor: pointer; color: var(--accent); font-weight: 700; margin-left: 2px;
+      border: 0; background: transparent; min-width: 28px; min-height: 28px; padding: 0 4px;
+    }
+    .tag {
+      display: inline-block; font-size: .75rem; border: 1px solid var(--line); border-radius: 999px;
+      padding: 0 7px; margin-left: 4px; color: var(--muted);
+    }
+    .map { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .map button { text-align: left; padding: 12px; height: auto; }
+    .resume, .back {
+      position: fixed; right: 16px; z-index: 30;
+      box-shadow: var(--shadow);
+    }
+    .resume { bottom: 72px; }
+    .back { bottom: 16px; }
+    @media (max-width: 720px) {
+      .bar { flex-wrap: wrap; padding: 8px 0; }
+      .resume, .back { right: 10px; }
+    }
+    dialog {
+      border: 1px solid var(--line); border-radius: 16px; background: var(--card); color: var(--ink);
+      width: min(560px, calc(100% - 24px)); padding: 18px;
+    }
+    dialog::backdrop { background: rgba(20, 16, 10, .45); }
+    .quote { font-family: SimSun, "Songti SC", serif; background: color-mix(in srgb, var(--gold) 12%, var(--card)); padding: 10px; border-radius: 10px; }
+    .quiz ol { padding-left: 1.2em; }
+    .quiz li { margin: 12px 0; }
+    .orig { overflow: auto; background: #fff; border-radius: 12px; }
+    html[data-theme="dark"] .orig { background: #111; }
+    @media (max-width: 720px) {
+      .map { grid-template-columns: 1fr; }
+      body { background:
+        linear-gradient(90deg, rgba(180, 35, 24, .08) 0 16px, transparent 16px),
+        repeating-linear-gradient(transparent 0 31px, rgba(29, 78, 137, .08) 31px 32px),
+        var(--paper); }
+    }
+  </style>
+</head>
+<body>
+  <header class="app">
+    <div class="bar">
+      <div class="brand">ORM504 · 分布形状</div>
+      <div class="tools">
+        <button type="button" id="fontDown" aria-label="缩小字号">A−</button>
+        <button type="button" id="fontUp" aria-label="放大字号">A+</button>
+        <button type="button" id="themeBtn" aria-label="切换明暗">明暗</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" data-hero>
+      <div class="kicker">先看形状，再记判定</div>
+      <h1>一堆数字长什么样，先看偏不偏，再看尖不尖。</h1>
+      <p class="lead">这份讲义把分布形状拆成两把尺子：左右对不对称，叫偏度；中间是扁还是尖，叫峰度。对称时，均值、中位数、众数会站在一起。<sup class="cite" data-cite="symMean">1</sup></p>
+      <figure data-figure>
+        <svg viewBox="0 0 920 280" role="img" aria-label="左页画偏度，右页画峰度的课堂笔记主视觉">
+          <rect width="920" height="280" fill="#f7f1e4"/>
+          <rect x="18" y="18" width="430" height="244" rx="8" fill="#fffdf8" stroke="#c9bda3"/>
+          <rect x="472" y="18" width="430" height="244" rx="8" fill="#fffdf8" stroke="#c9bda3"/>
+          <text x="36" y="48" fill="#b42318" font-size="18" font-family="KaiTi, serif">偏度：尾巴拖向哪边</text>
+          <path d="M50 210 C90 210 120 190 145 120 C160 80 175 70 190 92 C220 140 270 200 330 210" fill="none" stroke="#1d4e89" stroke-width="3"/>
+          <line x1="50" y1="210" x2="340" y2="210" stroke="#1d4e89"/>
+          <line x1="168" y1="78" x2="168" y2="210" stroke="#b42318"/>
+          <line x1="198" y1="100" x2="198" y2="210" stroke="#c9842a"/>
+          <line x1="232" y1="128" x2="232" y2="210" stroke="#2f7d4a"/>
+          <text x="150" y="72" font-size="12" fill="#b42318">众数</text>
+          <text x="188" y="94" font-size="12" fill="#c9842a">中位数</text>
+          <text x="236" y="122" font-size="12" fill="#2f7d4a">均值</text>
+          <text x="50" y="238" font-size="14" fill="#5c6570">正偏：高峰在左，长尾在右</text>
+          <text x="490" y="48" fill="#b42318" font-size="18" font-family="KaiTi, serif">峰度：中间鼓还是摊开</text>
+          <path d="M510 210 C560 210 600 188 650 186 C700 188 740 210 790 210" fill="none" stroke="#2f7d4a" stroke-width="3"/>
+          <path d="M545 210 C590 210 620 150 670 146 C720 150 750 210 800 210" fill="none" stroke="#1d4e89" stroke-width="3"/>
+          <path d="M590 210 C630 210 650 78 670 70 C690 78 710 210 750 210" fill="none" stroke="#b42318" stroke-width="3"/>
+          <line x1="510" y1="210" x2="860" y2="210" stroke="#1c2430"/>
+          <text x="510" y="238" font-size="14" fill="#5c6570">绿线更扁，红线更尖</text>
+        </svg>
+        <figcaption>主视觉一：左页看偏度，右页看峰度。曲线是讲解用的示意，不是讲义原图。<span class="tag" data-label="示意">示意</span></figcaption>
+      </figure>
+      <div class="map" style="margin-top:14px">
+        <button type="button" data-jump="scene-2">先玩偏度实验台</button>
+        <button type="button" data-jump="scene-3">先玩峰度实验台</button>
+      </div>
+    </section>
+
+    <section data-scene="1" id="scene-1">
+      <div class="scene-no">场景 1</div>
+      <h2>这两把尺子，量的是数值变量的频数分布。</h2>
+      <p>先把一列数字堆成直方图或曲线，再问：它左右匀不匀，中间鼓不鼓。<sup class="cite" data-cite="freqDist">2</sup></p>
+      <div class="lab">
+        <div class="lab-panel">
+          <p>点下面两张卡片，看这份讲义各自管什么。</p>
+          <div class="choices">
+            <button type="button" data-jump="scene-2">偏度：样本缺不对称</button>
+            <button type="button" data-jump="scene-3">峰度：尖峭或扁平</button>
+          </div>
+        </div>
+      </div>
+      <details>
+        <summary>原文怎么起头</summary>
+        <p>Measures of distribution shape. Frequency distribution for numerical variables.<sup class="cite" data-cite="freqDist">2</sup></p>
+      </details>
+    </section>
+
+    <section data-scene="2" id="scene-2">
+      <div class="scene-no">场景 2</div>
+      <h2>偏度看尾巴：正偏的均值会被拖向长尾那一侧。</h2>
+      <p>把偏度想成一座山。山峰是出现最多的数；若右边拖出长尾，平均数就会被那几个大数拉过去。<span class="tag" data-label="解读">解读</span><sup class="cite" data-cite="posOrder">3</sup></p>
+      <figure data-figure>
+        <svg viewBox="0 0 920 250" role="img" aria-label="正偏、对称、负偏三座山的课堂示意图">
+          <rect width="920" height="250" fill="#f7f1e4"/>
+          <path d="M30 190 C60 190 80 170 100 110 C112 70 124 58 140 78 C165 120 200 180 270 190" fill="none" stroke="#1d4e89" stroke-width="3"/>
+          <path d="M330 190 C370 190 400 90 460 78 C520 90 550 190 590 190" fill="none" stroke="#1d4e89" stroke-width="3"/>
+          <path d="M650 190 C720 188 755 120 780 78 C796 58 808 70 820 110 C840 170 860 190 890 190" fill="none" stroke="#1d4e89" stroke-width="3"/>
+          <line x1="30" y1="190" x2="270" y2="190" stroke="#1c2430"/>
+          <line x1="330" y1="190" x2="590" y2="190" stroke="#1c2430"/>
+          <line x1="650" y1="190" x2="890" y2="190" stroke="#1c2430"/>
+          <text x="150" y="222" text-anchor="middle" font-size="16" fill="#1d4e89">Positive Skew</text>
+          <text x="460" y="222" text-anchor="middle" font-size="16" fill="#1d4e89">Symmetrical</text>
+          <text x="770" y="222" text-anchor="middle" font-size="16" fill="#1d4e89">Negative Skew</text>
+        </svg>
+        <figcaption>主视觉二：三座山对照讲义上的正偏、对称、负偏。位置关系按原图来，曲线本身是示意。<span class="tag" data-label="示意">示意</span><sup class="cite" data-cite="threeShapes">4</sup></figcaption>
+      </figure>
+      <div class="lab">
+        <div class="lab-panel">
+          <label class="slider">拖动偏度，看众数、中位数、均值怎么排队
+            <input id="skewRange" type="range" min="-100" max="100" value="70">
+          </label>
+          <svg id="skewSvg" viewBox="0 0 640 240" role="img" aria-label="可调偏度的示意曲线"></svg>
+          <div class="readout">
+            <span class="pill" id="skewState">当前：正偏示意</span>
+            <span class="pill">竖线从左到右的名字会跟着形状改</span>
+          </div>
+          <p class="note">实验台曲线和具体位置是示意，用来练眼睛；三种形状的名称与排序以讲义原图为准。<span class="tag" data-label="示意">示意</span></p>
+        </div>
+      </div>
+      <div class="guess" data-guess>
+        <p>正偏那座山，从左到右，均值、中位数、众数谁站在最右边？先选，再揭晓。</p>
+        <div class="choices">
+          <button type="button" data-guess-choice="mode">众数</button>
+          <button type="button" data-guess-choice="median">中位数</button>
+          <button type="button" data-guess-choice="mean">均值</button>
+        </div>
+        <button type="button" data-reveal>揭晓</button>
+        <p class="reveal" hidden>讲义正偏图上，从左到右是 Mode、Median、Mean，所以最右边是均值。<sup class="cite" data-cite="posOrder">3</sup> <span class="tag" data-label="读图">读图</span></p>
+      </div>
+      <details>
+        <summary>对称和负偏时，三根线怎么站</summary>
+        <p>对称时，讲义把 Mean、Median、Mode 画在同一位置。<sup class="cite" data-cite="symMean">1</sup> 负偏时，从左到右是 Mean、Median、Mode。<sup class="cite" data-cite="negOrder">5</sup> <span class="tag" data-label="读图">读图</span></p>
+        <div class="orig">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 380" width="1080" height="380" font-family="Arial, Helvetica, sans-serif" aria-label="讲义偏度原图">
+            <rect width="1080" height="380" fill="#ffffff"/>
+            <g fill="none" stroke="#12305a" stroke-width="2.6" stroke-linecap="round">
+              <path d="M 36 268 C 62 268 88 250 108 190 C 124 140 136 78 158 74 C 178 70 192 118 210 168 C 236 236 280 266 348 268"/>
+              <path d="M 392 268 C 448 268 492 128 540 112 C 588 128 632 268 688 268"/>
+              <path d="M 732 268 C 800 266 844 236 870 168 C 888 118 902 70 922 74 C 944 78 956 140 972 190 C 992 250 1018 268 1044 268"/>
+            </g>
+            <g stroke="#12305a" stroke-width="1.6">
+              <line x1="36" y1="268" x2="348" y2="268"/>
+              <line x1="392" y1="268" x2="688" y2="268"/>
+              <line x1="732" y1="268" x2="1044" y2="268"/>
+              <line x1="160" y1="36" x2="160" y2="268"/>
+              <line x1="176" y1="16" x2="176" y2="268"/>
+              <line x1="198" y1="48" x2="198" y2="268"/>
+              <line x1="540" y1="22" x2="540" y2="268" stroke-dasharray="5 4"/>
+              <line x1="882" y1="48" x2="882" y2="268"/>
+              <line x1="904" y1="16" x2="904" y2="268"/>
+              <line x1="920" y1="36" x2="920" y2="268"/>
+            </g>
+            <g font-size="15" fill="#1a1a1a">
+              <text x="154" y="32" text-anchor="end">Mode</text>
+              <text x="176" y="12" text-anchor="middle">Median</text>
+              <text x="204" y="44" text-anchor="start">Mean</text>
+              <text x="532" y="34" text-anchor="end">Mean</text>
+              <text x="532" y="52" text-anchor="end">Median</text>
+              <text x="532" y="70" text-anchor="end">Mode</text>
+              <text x="876" y="44" text-anchor="end">Mean</text>
+              <text x="904" y="12" text-anchor="middle">Median</text>
+              <text x="926" y="32" text-anchor="start">Mode</text>
+            </g>
+            <g font-size="18" font-weight="700" fill="#12305a" text-anchor="middle">
+              <text x="192" y="318">Positive</text>
+              <text x="192" y="340">Skew</text>
+              <text x="540" y="318">Symmetrical</text>
+              <text x="540" y="340">Distribution</text>
+              <text x="888" y="318">Negative</text>
+              <text x="888" y="340">Skew</text>
+            </g>
+          </svg>
+        </div>
+      </details>
+    </section>
+
+    <section data-scene="3" id="scene-3">
+      <div class="scene-no">场景 3</div>
+      <h2>讲义用系数卡尺：偏度看区间，峰度看和分界值比大小。</h2>
+      <p>偏度系数写成 CS。峰度这边，讲义只写了 CK，没有展开这个缩写。<sup class="cite" data-cite="csName">6</sup><sup class="cite" data-cite="ckFlat">7</sup></p>
+      <div class="guess" data-guess>
+        <p>讲义说，CS 落在哪一段开区间里，就表示相对对称？先猜两端的数，再揭晓。</p>
+        <div class="choices">
+          <button type="button" data-guess-choice="a">两端都取更宽的整数</button>
+          <button type="button" data-guess-choice="b">两端是一对绝对值相同的小数</button>
+          <button type="button" data-guess-choice="c">只要大于零就算对称</button>
+        </div>
+        <button type="button" data-reveal>揭晓</button>
+        <p class="reveal" hidden>原文：-0.5 &lt; CS &lt; 0.5 indicates relative symmetry. 两端是 -0.5 和 0.5，而且是开区间。<sup class="cite" data-cite="csBand">8</sup></p>
+      </div>
+      <div class="lab">
+        <div class="lab-panel">
+          <label class="slider">拖动 CK 示意值，对照讲义的两条判定
+            <input id="ckRange" type="range" min="10" max="50" value="30">
+          </label>
+          <div class="readout">
+            <span class="pill" id="ckValue">CK 示意值：3.0</span>
+            <span class="pill" id="ckJudge">刚好等于讲义分界时，原文没有单列这一档</span>
+          </div>
+          <p class="note">滑条数字是示意，方便你对着判定练习；真正的分界以原文的小于、大于为准。<span class="tag" data-label="示意">示意</span><sup class="cite" data-cite="ckFlat">7</sup><sup class="cite" data-cite="ckPeak">9</sup></p>
+        </div>
+      </div>
+      <details>
+        <summary>两条 CK 判定的原句</summary>
+        <p>CK &lt; 3: more flat, with a wide degree of dispersion.<sup class="cite" data-cite="ckFlat">7</sup></p>
+        <p>CK &gt; 3: more peaked, with less dispersion.<sup class="cite" data-cite="ckPeak">9</sup></p>
+      </details>
+    </section>
+
+    <section data-scene="4" id="scene-4">
+      <div class="scene-no">场景 4</div>
+      <h2>峰度越低，分布越扁；讲义还把正负峰度和变化大小连在一起。</h2>
+      <p>先记定义：峰度说的是尖峭或扁平。然后对照那张三色图，绿线最摊，红线最瘦高。<sup class="cite" data-cite="kurtDef">10</sup><sup class="cite" data-cite="kurtChart">11</sup></p>
+      <figure data-figure>
+        <svg viewBox="0 0 920 260" role="img" aria-label="负峰度、正态、正峰度三条示意曲线">
+          <rect width="920" height="260" fill="#f7f1e4"/>
+          <line x1="60" y1="210" x2="860" y2="210" stroke="#1c2430" stroke-width="2"/>
+          <path d="M90 210 C180 210 250 168 460 164 C670 168 740 210 830 210" fill="none" stroke="#2f7d4a" stroke-width="3"/>
+          <path d="M180 210 C260 210 330 120 460 112 C590 120 660 210 740 210" fill="none" stroke="#1d4e89" stroke-width="3"/>
+          <path d="M280 210 C350 210 400 58 460 48 C520 58 570 210 640 210" fill="none" stroke="#b42318" stroke-width="3"/>
+          <text x="70" y="48" fill="#2f7d4a" font-size="16">Negative Kurtosis</text>
+          <text x="620" y="120" fill="#1d4e89" font-size="16">Normal Distribution</text>
+          <text x="620" y="48" fill="#b42318" font-size="16">Positive Kurtosis</text>
+        </svg>
+        <figcaption>主视觉三：按原图颜色重画的对照。绿、蓝、红分别对应负峰度、正态、正峰度。<span class="tag" data-label="读图">读图</span><sup class="cite" data-cite="kurtChart">11</sup></figcaption>
+      </figure>
+      <div class="lab">
+        <div class="lab-panel">
+          <label class="slider">拖动尖扁程度，看曲线从摊开收到瘦高
+            <input id="kurtRange" type="range" min="0" max="100" value="50">
+          </label>
+          <svg id="kurtSvg" viewBox="0 0 640 240" role="img" aria-label="可调峰度的示意曲线"></svg>
+          <p class="note">这条可变形曲线是示意，用来感受“更扁 / 更尖”；正负名称仍以讲义原图为准。<span class="tag" data-label="示意">示意</span></p>
+        </div>
+      </div>
+      <div class="guess" data-guess>
+        <p>讲义把“很频繁、但变化很小”配给了哪一种峰度？先选，再揭晓。</p>
+        <div class="choices">
+          <button type="button" data-guess-choice="neg">负峰度</button>
+          <button type="button" data-guess-choice="pos">正峰度</button>
+        </div>
+        <button type="button" data-reveal>揭晓</button>
+        <p class="reveal" hidden>原文：Positive kurtosis: very frequent but small changes.<sup class="cite" data-cite="posKurtChange">12</sup></p>
+      </div>
+      <details>
+        <summary>负峰度那一句，以及原图</summary>
+        <p>Negative kurtosis: less frequent but very large changes.<sup class="cite" data-cite="negKurtChange">13</sup></p>
+        <div class="orig">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" width="920" height="420" font-family="Arial, Helvetica, sans-serif" aria-label="讲义峰度原图">
+            <rect width="920" height="420" fill="#ffffff"/>
+            <line x1="40" y1="350" x2="760" y2="350" stroke="#12305a" stroke-width="2"/>
+            <path d="M 70 350 C 160 350 250 258 400 252 C 550 258 640 350 730 350" fill="none" stroke="#7dcea0" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="M 150 350 C 230 350 310 158 400 148 C 490 158 570 350 650 350" fill="none" stroke="#7fadd4" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="M 250 350 C 310 350 360 48 400 38 C 440 48 490 350 550 350" fill="none" stroke="#e98b8b" stroke-width="2.8" stroke-linecap="round"/>
+            <g font-size="17" font-weight="700">
+              <text x="48" y="78" fill="#5cb88a">Negative Kurtosis</text>
+              <text x="560" y="168" fill="#6a9bc4">Normal Distribution</text>
+              <text x="560" y="78" fill="#e07a7a">Positive Kurtosis</text>
+            </g>
+          </svg>
+        </div>
+      </details>
+    </section>
+
+    <section data-scene="5" id="scene-5">
+      <div class="scene-no">场景 5</div>
+      <h2>高峰度被讲义拿来盯尾部和极端值，并用于风险管理。</h2>
+      <p>它不只是画图用的形容词。讲义写明：高峰度提示更重的尾巴和更极端的观察。<sup class="cite" data-cite="tailRisk">14</sup></p>
+      <div class="lab">
+        <div class="lab-panel">
+          <p>点用途卡片，看讲义原句怎么写。</p>
+          <div class="choices">
+            <button type="button" data-show="use-outlier">查异常值与尾部风险</button>
+            <button type="button" data-show="use-field">金融、运营、可靠性</button>
+          </div>
+          <p id="use-outlier" hidden>Kurtosis can be used to detect outliers and tail risk: high kurtosis suggests heavier tails and more extreme observations.<sup class="cite" data-cite="tailRisk">14</sup></p>
+          <p id="use-field" hidden>It can also be used in finance, operations, and reliability for risk management. Higher kurtosis flags rare but impactful events.<sup class="cite" data-cite="riskUse">15</sup></p>
+        </div>
+      </div>
+      <details>
+        <summary>这一页还出现了哪些页眉信息</summary>
+        <p>峰度页脚是 7/25，页眉是 ORM504 Cheat Sheet。<sup class="cite" data-cite="pageMeta">16</sup></p>
+      </details>
+    </section>
+
+    <section class="quiz" data-quiz>
+      <h2>你答得上来吗</h2>
+      <ol>
+        <li>
+          <p>对称分布图上，均值、中位数、众数是分开站，还是站在一起？</p>
+          <button type="button" data-quiz-reveal>看答案</button>
+          <p class="reveal" hidden>站在一起。原图把 Mean、Median、Mode 标在同一条虚线上。<sup class="cite" data-cite="symMean">1</sup> <span class="tag" data-label="读图">读图</span></p>
+        </li>
+        <li>
+          <p>CK 小于讲义给出的那个分界时，分布更扁还是更尖？</p>
+          <button type="button" data-quiz-reveal>看答案</button>
+          <p class="reveal" hidden>更扁，并且离散程度更宽。原文：CK &lt; 3: more flat, with a wide degree of dispersion.<sup class="cite" data-cite="ckFlat">7</sup></p>
+        </li>
+        <li>
+          <p>讲义说更高的峰度会标出什么样的事件？</p>
+          <button type="button" data-quiz-reveal>看答案</button>
+          <p class="reveal" hidden>稀少但影响大的事件。原文：Higher kurtosis flags rare but impactful events.<sup class="cite" data-cite="riskUse">15</sup></p>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <button type="button" class="resume" id="resumeBtn" hidden>接着读</button>
+  <button type="button" class="back" id="backBtn" hidden>回到刚才的位置</button>
+
+  <dialog id="citeDlg">
+    <p class="kicker" id="citePage"></p>
+    <p class="quote" id="citeQuote"></p>
+    <p id="citeZh"></p>
+    <button type="button" id="citeClose">关闭</button>
+  </dialog>
+
+  <script>
+    const SOURCES = {
+      freqDist: { page: "偏度页", quote: "Frequency distribution for numerical variables.", zh: "分布形状的度量，针对数值变量的频数分布。" },
+      skewDef: { page: "偏度页", quote: "Skewness (coefficient of skewness, CS) occurs when the sample lacks symmetry.", zh: "样本缺少对称性时，就出现偏度；偏度系数记为 CS。" },
+      csName: { page: "偏度页", quote: "Skewness (coefficient of skewness, CS) occurs when the sample lacks symmetry.", zh: "讲义把偏度系数写作 CS。" },
+      csBand: { page: "偏度页", quote: "-0.5 < CS < 0.5 indicates relative symmetry.", zh: "CS 落在 -0.5 与 0.5 之间（不含端点）时，表示相对对称。" },
+      posOrder: { page: "偏度页", quote: "Positive Skew. Mode, Median, Mean.", zh: "正偏图上，从左到右是众数、中位数、均值。" },
+      threeShapes: { page: "偏度页", quote: "Positive Skew; Symmetrical Distribution; Negative Skew.", zh: "原图并列画出正偏、对称、负偏三种形状。" },
+      symMean: { page: "偏度页", quote: "Symmetrical Distribution. Mean, Median, Mode.", zh: "对称分布图上，均值、中位数、众数标在同一位置。" },
+      negOrder: { page: "偏度页", quote: "Negative Skew. Mean, Median, Mode.", zh: "负偏图上，从左到右是均值、中位数、众数。" },
+      kurtDef: { page: "7/25", quote: "Kurtosis refers to the peakedness or flatness of a distribution. The lower the kurtosis, the flatter the distribution.", zh: "峰度指分布的尖峭或扁平。峰度越低，分布越扁。" },
+      ckFlat: { page: "7/25", quote: "CK < 3: more flat, with a wide degree of dispersion.", zh: "CK 小于 3：更扁，离散程度更宽。" },
+      ckPeak: { page: "7/25", quote: "CK > 3: more peaked, with less dispersion.", zh: "CK 大于 3：更尖，离散程度更小。" },
+      negKurtChange: { page: "7/25", quote: "Negative kurtosis: less frequent but very large changes.", zh: "负峰度：变化较少发生，但一旦发生幅度很大。" },
+      posKurtChange: { page: "7/25", quote: "Positive kurtosis: very frequent but small changes.", zh: "正峰度：变化很频繁，但幅度很小。" },
+      kurtChart: { page: "7/25", quote: "Negative Kurtosis; Normal Distribution; Positive Kurtosis.", zh: "原图用绿、蓝、红分别标出负峰度、正态分布、正峰度。" },
+      tailRisk: { page: "7/25", quote: "Kurtosis can be used to detect outliers and tail risk: high kurtosis suggests heavier tails and more extreme observations.", zh: "峰度可用来发现异常值与尾部风险：高峰度提示更重的尾巴和更极端的观察。" },
+      riskUse: { page: "7/25", quote: "It can also be used in finance, operations, and reliability for risk management. Higher kurtosis flags rare but impactful events.", zh: "它也可用于金融、运营和可靠性中的风险管理。更高的峰度标出稀少但影响大的事件。" },
+      pageMeta: { page: "7/25", quote: "ORM504 Cheat Sheet. 7/25.", zh: "峰度页眉是 ORM504 Cheat Sheet，页脚是 7/25。" }
+    };
+
+    const motionOK = () => !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const store = {
+      get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+      set(k, v) { try { localStorage.setItem(k, v); } catch {} }
+    };
+
+    const citeDlg = document.getElementById("citeDlg");
+    document.querySelectorAll("[data-cite]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const src = SOURCES[btn.getAttribute("data-cite")];
+        if (!src) return;
+        document.getElementById("citePage").textContent = "出处：" + src.page;
+        document.getElementById("citeQuote").textContent = src.quote;
+        document.getElementById("citeZh").textContent = src.zh;
+        citeDlg.showModal();
+      });
+    });
+    document.getElementById("citeClose").onclick = () => citeDlg.close();
+
+    const backStack = [];
+    const backBtn = document.getElementById("backBtn");
+    function jumpTo(id) {
+      backStack.push(scrollY);
+      history.pushState({ y: scrollY }, "");
+      document.getElementById(id).scrollIntoView({ behavior: motionOK() ? "smooth" : "auto" });
+      backBtn.hidden = false;
+    }
+    function goBack() {
+      const y = backStack.pop();
+      if (y != null) scrollTo({ top: y, behavior: motionOK() ? "smooth" : "auto" });
+      backBtn.hidden = backStack.length === 0;
+    }
+    backBtn.onclick = goBack;
+    addEventListener("popstate", e => {
+      if (e.state && e.state.y != null) {
+        backStack.pop();
+        scrollTo(0, e.state.y);
+      }
+    });
+    document.querySelectorAll("[data-jump]").forEach(btn => {
+      btn.addEventListener("click", () => jumpTo(btn.getAttribute("data-jump")));
+    });
+
+    document.querySelectorAll("[data-guess]").forEach(box => {
+      const reveal = box.querySelector(".reveal");
+      box.querySelector("[data-reveal]").onclick = () => { reveal.hidden = false; };
+    });
+    document.querySelectorAll("[data-quiz-reveal]").forEach(btn => {
+      btn.onclick = () => { btn.parentElement.querySelector(".reveal").hidden = false; };
+    });
+    document.querySelectorAll("[data-show]").forEach(btn => {
+      btn.onclick = () => {
+        const el = document.getElementById(btn.getAttribute("data-show"));
+        el.hidden = !el.hidden;
+      };
+    });
+
+    function applyFont(px) {
+      document.documentElement.style.setProperty("--fs", px + "px");
+      store.set("orm504-fs", String(px));
+    }
+    const savedFs = Number(store.get("orm504-fs") || 17);
+    applyFont(savedFs);
+    document.getElementById("fontDown").onclick = () => applyFont(Math.max(15, parseFloat(getComputedStyle(document.body).fontSize) - 1));
+    document.getElementById("fontUp").onclick = () => applyFont(Math.min(22, parseFloat(getComputedStyle(document.body).fontSize) + 1));
+
+    const themeBtn = document.getElementById("themeBtn");
+    function applyTheme(theme) {
+      if (theme) document.documentElement.setAttribute("data-theme", theme);
+      else document.documentElement.removeAttribute("data-theme");
+    }
+    applyTheme(store.get("orm504-theme"));
+    themeBtn.onclick = () => {
+      const current = document.documentElement.getAttribute("data-theme")
+        || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      const next = current === "dark" ? "light" : "dark";
+      applyTheme(next);
+      store.set("orm504-theme", next);
+    };
+
+    const resumeBtn = document.getElementById("resumeBtn");
+    const savedY = Number(store.get("orm504-y") || 0);
+    if (savedY > 80) resumeBtn.hidden = false;
+    resumeBtn.onclick = () => {
+      scrollTo({ top: savedY, behavior: motionOK() ? "smooth" : "auto" });
+      resumeBtn.hidden = true;
+    };
+    addEventListener("scroll", () => store.set("orm504-y", String(scrollY)), { passive: true });
+
+    const scenes = [...document.querySelectorAll("[data-scene]")];
+    addEventListener("keydown", e => {
+      if (e.key === "Escape" && citeDlg.open) citeDlg.close();
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const i = scenes.findIndex(s => s.getBoundingClientRect().top > 80);
+      const cur = i === -1 ? scenes.length - 1 : Math.max(0, i - 1);
+      const next = e.key === "ArrowRight" ? Math.min(scenes.length - 1, cur + 1) : Math.max(0, cur - 1);
+      scenes[next].scrollIntoView({ behavior: motionOK() ? "smooth" : "auto" });
+    });
+
+    function curvePath(skew, kurt) {
+      const pts = [];
+      for (let i = 0; i <= 80; i++) {
+        const x = -3 + 6 * i / 80;
+        const z = x + skew * 0.9;
+        const y = Math.exp(-0.5 * Math.pow(Math.abs(z), 2 / Math.max(0.45, kurt)));
+        pts.push([40 + i * 7, 200 - y * 150]);
+      }
+      return pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
+    }
+    function markers(skew) {
+      const mode = 320 - skew * 70;
+      const median = 320 - skew * 28;
+      const mean = 320 + skew * 55;
+      return { mode, median, mean };
+    }
+    function drawSkew() {
+      const skew = Number(document.getElementById("skewRange").value) / 100;
+      const m = markers(skew);
+      const svg = document.getElementById("skewSvg");
+      const state = skew > 0.15 ? "当前：正偏示意" : skew < -0.15 ? "当前：负偏示意" : "当前：接近对称示意";
+      document.getElementById("skewState").textContent = state;
+      svg.innerHTML = `
+        <rect width="640" height="240" fill="transparent"/>
+        <path d="${curvePath(skew, 1)}" fill="none" stroke="#1d4e89" stroke-width="3"/>
+        <line x1="40" y1="200" x2="600" y2="200" stroke="currentColor"/>
+        <line x1="${m.mode}" y1="40" x2="${m.mode}" y2="200" stroke="#b42318"/>
+        <line x1="${m.median}" y1="55" x2="${m.median}" y2="200" stroke="#c9842a"/>
+        <line x1="${m.mean}" y1="70" x2="${m.mean}" y2="200" stroke="#2f7d4a"/>
+        <text x="${m.mode}" y="32" text-anchor="middle" font-size="12" fill="#b42318">众数</text>
+        <text x="${m.median}" y="50" text-anchor="middle" font-size="12" fill="#c9842a">中位数</text>
+        <text x="${m.mean}" y="68" text-anchor="middle" font-size="12" fill="#2f7d4a">均值</text>`;
+    }
+    function drawKurt() {
+      const t = Number(document.getElementById("kurtRange").value) / 100;
+      const kurt = 1.45 - t * 0.9;
+      const svg = document.getElementById("kurtSvg");
+      svg.innerHTML = `
+        <rect width="640" height="240" fill="transparent"/>
+        <path d="${curvePath(0, kurt)}" fill="none" stroke="#b42318" stroke-width="3"/>
+        <line x1="40" y1="200" x2="600" y2="200" stroke="currentColor"/>`;
+    }
+    document.getElementById("skewRange").oninput = drawSkew;
+    document.getElementById("kurtRange").oninput = drawKurt;
+    document.getElementById("ckRange").oninput = () => {
+      const v = Number(document.getElementById("ckRange").value) / 10;
+      document.getElementById("ckValue").textContent = "CK 示意值：" + v.toFixed(1);
+      const judge = document.getElementById("ckJudge");
+      if (v < 3) judge.textContent = "对照原文：此时落在 CK < 3，更扁、离散更宽";
+      else if (v > 3) judge.textContent = "对照原文：此时落在 CK > 3，更尖、离散更小";
+      else judge.textContent = "刚好等于讲义分界时，原文没有单列这一档";
+    };
+    drawSkew();
+    drawKurt();
+  </script>
+</body>
+</html>
