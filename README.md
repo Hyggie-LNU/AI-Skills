@@ -8,7 +8,7 @@
 
 ## management
 
-管理本工作区中的全部 skill。可先查找可行方案、把方案或对话工作流写成 skill、自行新写、爬取链接并总结可做成的 skill、更新已有 skill、把指定 skill 复制到 Cursor 全局仓库启用，以及按某个 skill 检查 `.gitignore` 是否合理；不合理时先给出修改方案，等确认后再改。
+管理本工作区中的全部 skill。可先查找可行方案、把方案或对话工作流写成 skill、自行新写、爬取链接并总结可做成的 skill、识别已有 skill 链接并入库、按库内源文件试用某个 skill、更新已有 skill、把指定 skill 复制到 Cursor 全局仓库启用，以及按某个 skill 检查 `.gitignore` 是否合理；不合理时先给出修改方案，等确认后再改。每次配置完成新 skill 后，会复盘这次工作能否改进 management；没有实质改进时不硬写建议。
 
 ## obsidian-skills-setup
 
@@ -24,4 +24,4 @@
 
 ## publishing-branch-failed
 
-在发布分支失败时使用，例如 `git push` 出现连接被重置或无法连上 GitHub。它会核对仓库状态、判断 Git 是否没走系统代理，再通过代理重试推送。
+在发布分支失败时使用，例如 `git push` 或 `git pull` 出现连接被重置、空响应或无法连上 GitHub。即使浏览器能打开仓库，它也会核对 Git 是否没走系统代理，再用当前代理做一次短测试并重试推送。

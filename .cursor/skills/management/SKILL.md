@@ -2,9 +2,9 @@
 name: management
 description: >-
   Manages every skill in the AI Skills workspace. Use when the user wants to
-  create, find, write, crawl, convert, update, or globally enable a skill,
+  create, find, write, crawl, convert, update, trial, or globally enable a skill,
   check whether .gitignore fits a skill, or mentions management, 管理 skill,
-  创建 skill, 更新 skill, 搬运 skill, or gitignore.
+  创建 skill, 更新 skill, 搬运 skill, 试用 skill, or gitignore.
 ---
 
 # Management
@@ -20,6 +20,7 @@ description: >-
 - 新建或改写 skill 时，目录名必须与 `SKILL.md` 里的 `name` 一致，只用小写字母、数字、连字符。
 - 每次新增、更新或删除 skill 后，按名称字典序更新根目录 `README.md` 的中文说明。
 - 先判断用户要的是下面哪一种管理方式；一次只做一种，除非用户明确要求连续做。
+- 库内 skill 若尚未放到本工作区启用位置或全局仓库，当前对话不一定会自动加载它。试用或调用时，直接读取 `skills/<skill-name>/SKILL.md`。
 
 ## 1. 先找方案，只输出可行方案
 
@@ -36,11 +37,21 @@ description: >-
 用户选定某个方案后：
 
 1. 把该方案落实为本工作区中的一个 skill 目录。
-2. 若方案来自外部仓库，下载完整 skill 文件；`git clone` 失败时改用 zip 或原始文件。
+2. 若方案来自外部仓库，下载完整 skill 文件，按下面顺序做，不要跳步：
+   1. 先 `git clone`。
+   2. clone 失败则下载 zip；`github.com` 的 zip 失败时，再试 `codeload.github.com`。
+   3. zip 也失败，才逐个下载原始文件。
+   4. 禁止把网页转成 Markdown 后的文本当作源文件落盘。那样会丢掉代码缩进和原始标记。
 3. 放到 `skills/<skill-name>/`，作为库内源文件。
-4. 检查 `SKILL.md` 的 `name`、`description` 和目录名一致。
-5. 更新 `README.md`。
-6. 未经用户要求，不要全局启用。
+4. 复制后核对文件清单；外部仓库再与上游做哈希比对。
+5. 保留 `LICENSE` 等许可文件。
+6. 在该 skill 目录或根目录 `README.md` 记下上游仓库原链接，方便以后复制和对照更新。
+7. 检查 `SKILL.md` 的 `name`、`description` 和目录名一致。
+8. 更新 `README.md`。
+9. 告诉用户库内路径；当前对话若要立刻使用，直接读库内 `SKILL.md`。
+10. 若该 skill 带脚本，或运行后会生成缓存、输出目录，询问要不要按第 8 节检查 `.gitignore`。此时不要自行改 `.gitignore`。
+11. 未经用户要求，不要全局启用。
+12. 配置完成后，按第 10 节做复盘。
 
 ## 3. 坚持自己新写一个 skill
 
@@ -51,6 +62,7 @@ description: >-
 3. 只写这个 skill 必需的说明；需要时再加 `scripts/`、`references/`。
 4. 更新 `README.md`。
 5. 未经用户要求，不要全局启用。
+6. 配置完成后，按第 10 节做复盘。
 
 ## 4. 搬运到 Cursor 全局可见仓库并启用
 
@@ -68,10 +80,12 @@ description: >-
 
 1. 爬取该链接正文，必要时再读它指向的 `SKILL.md`、仓库或文档。
 2. **只在对话框输出**，先不创建文件。
-3. 输出两部分：
-   - 这个链接的内容可以怎么样
-   - 总结成做什么的 skill
-4. 说明适合直接改写成 skill、改写后可用，还是不适合做成 skill。
+3. 先判断链接是不是已经指向一个现成 skill：
+   - 若是：输出名称、用途、仓库原链接、许可、是否已在本工作区库内。等用户决定入库、试用，或其他下一步。
+   - 若不是：输出两部分：
+     - 这个链接的内容可以怎么样
+     - 总结成做什么的 skill
+     并说明适合直接改写成 skill、改写后可用，还是不适合做成 skill。
 
 ## 6. 将对话中的某个工作流整理成 skill
 
@@ -81,6 +95,7 @@ description: >-
 2. 写成 `skills/<skill-name>/SKILL.md`。
 3. 更新 `README.md`。
 4. 未经用户要求，不要全局启用。
+5. 配置完成后，按第 10 节做复盘。
 
 ## 7. 更新某个 skill
 
@@ -100,3 +115,25 @@ description: >-
 3. 若合理，直接在对话框说明结论。
 4. 若不合理，**只在对话框输出修改方案**，写清要删、要加、要改的规则及原因。此时不要改文件。
 5. 等用户确认后，再按确认后的方案修改 `.gitignore`。
+
+## 9. 试用库内 skill
+
+用户要试用某个已入库 skill 时：
+
+1. 读取 `skills/<skill-name>/SKILL.md`，以及它的 `references/`、`scripts/` 等配套文件。
+2. 若用户指定了工作根目录，先切换到该目录，再开始试用。
+3. 核对该 skill 需要的输入是否齐全。缺 PDF、缺数据、缺原图或其他必需材料时，先说明缺口；再按现有材料继续，或停下询问用户。
+4. 严格按该 skill 自己的流程做，不跳过它规定的中间步骤和自检。
+5. 交付时写清产物路径、实际用了哪些输入、哪些内容是示意，以及还缺什么。
+6. 未经用户要求，不要全局启用，也不要借试用去改 management 自身。
+
+## 10. 配置完成后复盘 management
+
+每次配置完成一个新的 skill 后，先在对话框复盘：根据这一次配置工作，当前的 management 还能怎样优化。
+
+必须严格思考，不要为了输出而输出。并不是每次配置新 skill，都能优化当前的 management。
+
+1. 只根据这一次真实做过的步骤、卡住的地方、返工和缺口来判断。
+2. 若发现 management 没写到、写错了、或写了却执行不到的规则，就在对话框给出具体修改建议。此时先不改 management 文件，等用户确认。
+3. 若这一次没有暴露新的管理问题，就明确说这次没有可改进之处，不要硬凑条目。
+4. 不要把刚配置的那个 skill 的业务规则写进 management。
