@@ -38,6 +38,9 @@ $RECYCLE.BIN/
 # Root-only scratch media dumps
 /image*/
 
+# Local resume skill trial workspace
+/test resume/
+
 # Python
 __pycache__/
 *.py[cod]
