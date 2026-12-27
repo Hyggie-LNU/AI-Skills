@@ -2,13 +2,21 @@
 
 本工作区用于创建、书写、完善和更新 AI skills。
 
+## agent-reach
+
+只读读取多个平台的内容：搜索、读帖、看评论、取字幕、查行情和职位。覆盖小红书、B 站、Twitter/X、Reddit、YouTube、GitHub、V2EX 等；公开内容优先用 Agent 自带工具，拿不到正文时再用它补缺口。不发帖、不评论、不点赞、不私信。上游仓库：https://github.com/Panniantong/Agent-Reach
+
+## bilibili-cli
+
+用命令行浏览哔哩哔哩：查视频、搜内容、看 UP 主、热榜、动态、收藏，以及点赞、投币、三连等互动。给 AI Agent 优先输出 YAML，总结视频时先拉字幕。上游仓库：https://github.com/jackwener/bilibili-cli
+
 ## find-skills
 
 在用户询问有没有能完成某项任务的现成 skill 时使用。它会搜索 skills.sh 上的候选 skill，核对安装量、来源和仓库情况，再给出建议；未经确认不会擅自安装。
 
 ## management
 
-管理本工作区中的全部 skill。可先查找可行方案、把方案或对话工作流写成 skill、自行新写、爬取链接并总结可做成的 skill、识别已有 skill 链接并入库、按库内源文件试用某个 skill、更新已有 skill、把指定 skill 复制到 Cursor 全局仓库启用，以及按某个 skill 检查 `.gitignore` 是否合理；不合理时先给出修改方案，等确认后再改。每次配置完成新 skill 后，会复盘这次工作能否改进 management；没有实质改进时不硬写建议。
+管理本工作区中的全部 skill。可先查找可行方案、把方案或对话工作流写成 skill、自行新写、爬取链接并总结可做成的 skill、识别已有 skill 链接并入库、按库内源文件试用某个 skill、更新已有 skill、把指定 skill 复制到 Cursor 全局仓库启用，以及按某个 skill 检查 `.gitignore` 是否合理；不合理时先给出修改方案，等确认后再改。外部方案入库时，默认下载失败可改用本机仍能取到上游原始文件的工具；依赖 CLI 的 skill 入库后要做最小可运行检查。每次配置完成新 skill 后，会复盘这次工作能否改进 management；没有实质改进时不硬写建议。
 
 ## obsidian-skills-setup
 
