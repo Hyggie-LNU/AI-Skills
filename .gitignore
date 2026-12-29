@@ -52,3 +52,11 @@ node_modules/
 
 # ppt-master generated workspaces
 /projects/
+
+# self-improvement local learnings
+.learnings/
+
+# skill-creator generated workspaces, packages, and benchmark runs
+*-workspace/
+*.skill
+benchmarks/
