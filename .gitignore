@@ -44,8 +44,9 @@ $RECYCLE.BIN/
 # Local resume skill trial workspace
 /test resume/
 
-# Local Tableau MCP trial workspace
-/tests/test Tableau MCP/
+# Local skill trial workspaces
+/tests/
+/test presentation-slides/
 
 # Python
 __pycache__/
