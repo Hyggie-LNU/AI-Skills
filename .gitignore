@@ -38,8 +38,14 @@ $RECYCLE.BIN/
 # Root-only scratch media dumps
 /image*/
 
+# Local markdown issue tracker used by to-spec / to-tickets
+.scratch/
+
 # Local resume skill trial workspace
 /test resume/
+
+# Local Tableau MCP trial workspace
+/tests/test Tableau MCP/
 
 # Python
 __pycache__/

@@ -14,9 +14,33 @@
 
 用命令行浏览哔哩哔哩：查视频、搜内容、看 UP 主、热榜、动态、收藏，以及点赞、投币、三连等互动。给 AI Agent 优先输出 YAML，总结视频时先拉字幕。上游仓库：https://github.com/jackwener/bilibili-cli
 
+## design-to-motion
+
+把静态设计稿做成像素级还原的动画展示：先复刻成 HTML，从空状态加载进来，再让图表、列表等视觉元素循环演示自己的功能，并导出 MP4 和 GIF。可用于 Figma 帧、截图、仪表盘、卡片组或应用界面；不负责产品内的 hover、菜单和 toast。库内路径：`skills/design-to-motion/`。上游为原仓库最后公开提交：https://github.com/elayadesign/ai-design-skills/tree/5e578402da175cdc539c900e4b09ceecfadcb37c/skills/design-to-motion
+
+## figma-designer
+
+在 Figma 里按固定设计系统出稿：先建变量、文字样式、自动布局和组件，再分节绘制页面，颜色、间距和圆角都绑定到 token。需要 Figma MCP，并叠在官方 Figma skill 之上。库内路径：`skills/figma-designer/`。上游仓库：https://github.com/elayadesign/ai-design-skills
+
 ## find-skills
 
 在用户询问有没有能完成某项任务的现成 skill 时使用。它会搜索 skills.sh 上的候选 skill，核对安装量、来源和仓库情况，再给出建议；未经确认不会擅自安装。
+
+## grill-me
+
+对计划或设计做一轮用户点名才启动的追问入口，实际访谈交给 `grilling`。适合非代码场景里要把想法问清楚再动手。库内路径：`skills/needs-design-skills/grill-me/`。上游仓库：https://github.com/mattpocock/skills
+
+## grilling
+
+围绕计划、决定或想法持续追问，直到设计树上每一支都已拍板。它是 `grill-me` 背后的访谈原语；问事实由助手自己查，做决定留给用户，未确认共识前不执行。库内路径：`skills/needs-design-skills/grilling/`。上游仓库：https://github.com/mattpocock/skills
+
+## in-your-own-words
+
+让助手用自己的话复述它理解的目标和问题，方便在动手前发现误读。只在用户点名 `/in-your-own-words` 时运行。库内路径：`skills/needs-design-skills/in-your-own-words/`。上游仓库：https://github.com/cursor/plugins/tree/main/pstack
+
+## landing-page-design
+
+从零做高转化落地页：先收集唯一行动、受众、异议和证明材料，再定页面结构、布局和转化文案，并按固定视觉规则处理字体、间距、圆角、背景、图标和动效。库内路径：`skills/landing-page-design/`。上游仓库：https://github.com/elayadesign/ai-design-skills
 
 ## lieflat-charts
 
@@ -24,7 +48,7 @@
 
 ## management
 
-管理本工作区中的全部 skill。可先查找可行方案、把方案或对话工作流写成 skill、自行新写、爬取链接并总结可做成的 skill、识别已有 skill 链接并入库、按库内源文件试用某个 skill、更新已有 skill、把指定 skill 复制到本工作区启用位置或 Cursor 全局仓库启用，以及按某个 skill 检查 `.gitignore` 是否合理；不合理时先给出修改方案，等确认后再改。从 0 创建 skill、把非 GitHub 仓库网址抓取到的内容写成 skill、或改现有 skill 时，默认调用库内 `skill-creator`；用户没有明确要求时，不自动写测试用例，不对照有无该 skill 的运行结果做评估，也不优化 `description` 以提高触发准确度。用户已给出完整自写规格（名称和必须遵守的规则），或明确说不要查找、直接搭建时，跳过查找，直接自行新写。用户可以指定一个类的 skills 库，放在 `skills` 文件夹下；该类库中的 skill 放在 `skills/<library-name>/<skill-name>/`。外部方案入库时，默认下载失败可改用本机仍能取到上游原始文件的工具；依赖 CLI 的 skill 入库后要做最小可运行检查。每次配置完成新 skill 后，会询问是否需要把该 skill 需要忽略的文件补充进 `.gitignore`，并复盘这次工作能否改进 management；没有实质改进时不硬写建议。
+管理本工作区中的全部 skill。可先查找可行方案、把方案或对话工作流写成 skill、自行新写、爬取链接并总结可做成的 skill、识别已有 skill 链接并入库、按库内源文件试用某个 skill、更新已有 skill、把指定 skill 复制到本工作区启用位置或 Cursor 全局仓库启用，以及按某个 skill 或整个类库检查 `.gitignore` 是否合理；不合理时先给出修改方案，等确认后再改。从 0 创建 skill、把非 GitHub 仓库网址抓取到的内容写成 skill、或改现有 skill 时，默认调用库内 `skill-creator`；用户没有明确要求时，不自动写测试用例，不对照有无该 skill 的运行结果做评估，也不优化 `description` 以提高触发准确度。用户已给出完整自写规格（名称和必须遵守的规则），或明确说不要查找、直接搭建时，跳过查找，直接自行新写。用户可以指定一个类的 skills 库，放在 `skills` 文件夹下；该类库中的 skill 放在 `skills/<library-name>/<skill-name>/`。用户一次指定类库、多个 skill 和上游来源并要求入库或启用时，按同一类库批量处理：每个上游仓库只 clone 一次，全部落地后再统一更新说明、询问 `.gitignore` 并复盘。点名的 skill 若只是入口，或必须先运行另一个 skill 才能完成交付，会把配套 skill 一并入库，并先说明多收了哪些。外部方案入库时，默认下载失败可改用本机仍能取到上游原始文件的工具；skill 位于大仓库子目录时优先 sparse clone；skill 目录没有许可文件时，从上游仓库或插件根目录补复制。依赖 CLI 的 skill 入库后要做最小可运行检查。链接指向现成 skill 且用户已明确要求收录、入库或启用时，直接继续入库或启用。每次配置完成新 skill 后，会询问是否需要把该 skill 需要忽略的文件补充进 `.gitignore`，并复盘这次工作能否改进 management；没有实质改进时不硬写建议。
 
 ## obsidian-skills-setup
 
@@ -52,6 +76,14 @@
 
 在发布分支失败时使用，例如 `git push` 或 `git pull` 出现连接被重置、空响应或无法连上 GitHub。即使浏览器能打开仓库，它也会核对 Git 是否没走系统代理，再用当前代理做一次短测试并重试推送。
 
+## redesign-existing-projects
+
+诊断并原地升级已有网站或应用：先找出通用 AI 痕迹、缺失状态和粗糙实现，确认后再按优先级改字体、颜色、交互、布局、动效和文案。沿用现有技术栈，不推倒重写。库内路径：`skills/redesign-existing-projects/`。上游仓库：https://github.com/elayadesign/redesign-skill
+
+## reframe
+
+在说不清自己要做什么时，从现有文件和原话出发，补上专家用语和邻近领域的类比，再改写描述，让后续提问更准确。只在用户点名 `/reframe` 时运行。库内路径：`skills/needs-design-skills/reframe/`。上游仓库：https://github.com/cursor/plugins/tree/main/pstack
+
 ## resume-skill
 
 按固定流程制作、优化和美化简历：先收集真实个人信息，再诊断现有简历、对照目标岗位改写、核对事实与排版，最后导出 Word/PDF，或生成可在浏览器打开并打印的单页 HTML 简历；需要时可附带面试自我介绍。
@@ -60,6 +92,22 @@
 
 在用户纠正、命令失败、发现知识缺口或更好做法时，把可复用经验记到项目 `.learnings/`，并在反复验证后提升到项目记忆。库内路径：`skills/self-improvement/`。上游仓库：https://github.com/pskoett/pskoett-ai-skills
 
+## setup-matt-pocock-skills
+
+为工程类 skill 配置当前仓库：选定 issue 跟踪方式、分诊标签用语，以及领域文档位置。`to-spec` 和 `to-tickets` 发布规格或工单前需要先跑一次。库内路径：`skills/needs-design-skills/setup-matt-pocock-skills/`。上游仓库：https://github.com/mattpocock/skills
+
+## sharpen
+
+把任务改得更深，而不是更大：先指出该领域高手会多做的事、会从哪份原始材料开始、会用哪些方法和工具，以及用什么外部标准判断结果对不对，再交回改写后的提示词，本身不执行任务。只在用户点名 `/sharpen` 时运行。库内路径：`skills/needs-design-skills/sharpen/`。上游仓库：https://github.com/cursor/plugins/tree/main/pstack
+
 ## skill-creator
 
 创建新 skill、修改现有 skill，并在需要时评估 skill 表现。本工作区从 0 创建、把非 GitHub 网页写成 skill、或更新已有 skill 时默认使用它；除非用户明确要求，否则不自动写测试用例、不做有无 skill 的对照评估，也不优化 description。库内路径：`skills/skill-creator/`。上游仓库：https://github.com/anthropics/skills
+
+## to-spec
+
+把已经讨论清楚的内容综合成一份规格，并发布到项目的 issue 跟踪处。它不再重新访谈，只记录已经拍板的决定。库内路径：`skills/needs-design-skills/to-spec/`。上游仓库：https://github.com/mattpocock/skills
+
+## to-tickets
+
+把计划、规格或当前对话拆成一组可独立验收的竖切工单，并写明互相阻塞关系。发布前会先请用户确认粒度和依赖。库内路径：`skills/needs-design-skills/to-tickets/`。上游仓库：https://github.com/mattpocock/skills
