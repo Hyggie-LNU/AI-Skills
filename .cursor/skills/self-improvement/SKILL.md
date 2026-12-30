@@ -7,29 +7,31 @@ description: "Captures learnings, errors, corrections, and feature requests to e
 
 Log learnings and errors to markdown files for continuous improvement. Coding agents can later process these into fixes, and important learnings get promoted to project memory.
 
+本机账号级 learnings 目录固定为 `C:\Users\thinkpad\.cursor\.learnings\`。写入 `LEARNINGS.md`、`ERRORS.md`、`FEATURE_REQUESTS.md` 时都用这个目录，不要写到当前项目根目录。
+
 For installation commands, see [references/installation.md](references/installation.md). For optional agent activation and hooks, see [references/hooks-setup.md](references/hooks-setup.md). Read these only when installing or configuring the skill.
 
-**Pair with [`self-healing`](../self-healing/SKILL.md):** self-healing is the active runtime recovery primitive — it diagnoses, patches, verifies, and files `HEAL-` entries to `.learnings/HEALS.md` when something breaks mid-task. Self-improvement (this skill) is the passive accumulation and promotion layer — it logs corrections, knowledge gaps, and feature requests, and promotes recurring heal handoffs to permanent memory. They share `.learnings/` but write to different files; verify discipline lives in self-healing, promotion logic lives here.
+**Pair with [`self-healing`](../self-healing/SKILL.md):** self-healing is the active runtime recovery primitive — it diagnoses, patches, verifies, and files `HEAL-` entries to `C:\Users\thinkpad\.cursor\.learnings/HEALS.md` when something breaks mid-task. Self-improvement (this skill) is the passive accumulation and promotion layer — it logs corrections, knowledge gaps, and feature requests, and promotes recurring heal handoffs to permanent memory. They share `C:\Users\thinkpad\.cursor\.learnings/` but write to different files; verify discipline lives in self-healing, promotion logic lives here.
 
 ## Quick Reference
 
 | Situation | Action |
 |-----------|--------|
-| Active failure mid-task — agent needs to fix it now | **Use `self-healing` instead** (files verified HEAL- to `.learnings/HEALS.md`) |
-| Command/operation failed in the past (not actively healing) | Log to `.learnings/ERRORS.md` |
-| User corrects you | Log to `.learnings/LEARNINGS.md` with category `correction` |
-| User wants missing feature | Log to `.learnings/FEATURE_REQUESTS.md` |
-| API/external tool fails | Log to `.learnings/ERRORS.md` with integration details |
+| Active failure mid-task — agent needs to fix it now | **Use `self-healing` instead** (files verified HEAL- to `C:\Users\thinkpad\.cursor\.learnings/HEALS.md`) |
+| Command/operation failed in the past (not actively healing) | Log to `C:\Users\thinkpad\.cursor\.learnings/ERRORS.md` |
+| User corrects you | Log to `C:\Users\thinkpad\.cursor\.learnings/LEARNINGS.md` with category `correction` |
+| User wants missing feature | Log to `C:\Users\thinkpad\.cursor\.learnings/FEATURE_REQUESTS.md` |
+| API/external tool fails | Log to `C:\Users\thinkpad\.cursor\.learnings/ERRORS.md` with integration details |
 | Self-healing Handoff block meets promotion rule (see Promotion Rule below) | Promote via the Promotion Ladder (code/API or check first; `CLAUDE.md` / `AGENTS.md` / new skill only if not mechanically enforceable) |
-| Knowledge was outdated | Log to `.learnings/LEARNINGS.md` with category `knowledge_gap` |
-| Found better approach | Log to `.learnings/LEARNINGS.md` with category `best_practice` |
-| Simplify/Harden recurring patterns | Log/update `.learnings/LEARNINGS.md` with `Source: simplify-and-harden` and a stable `Pattern-Key` |
+| Knowledge was outdated | Log to `C:\Users\thinkpad\.cursor\.learnings/LEARNINGS.md` with category `knowledge_gap` |
+| Found better approach | Log to `C:\Users\thinkpad\.cursor\.learnings/LEARNINGS.md` with category `best_practice` |
+| Simplify/Harden recurring patterns | Log/update `C:\Users\thinkpad\.cursor\.learnings/LEARNINGS.md` with `Source: simplify-and-harden` and a stable `Pattern-Key` |
 | Similar to existing entry | Link with `**See Also**`, consider priority bump |
 | Broadly applicable learning | Promote via the Promotion Ladder (code/check first, then `CLAUDE.md` / `AGENTS.md` / `.github/copilot-instructions.md`) |
 
 ## Setup
 
-Create `.learnings/` directory in project root if it doesn't exist:
+Create `C:\Users\thinkpad\.cursor\.learnings/` directory in project root if it doesn't exist:
 
 ```bash
 mkdir -p .learnings
@@ -40,7 +42,7 @@ Copy the file templates from `assets/` (`LEARNINGS.md`, `ERRORS.md`, `FEATURE_RE
 ## Logging Format
 
 ### Learning Entry
-Append to `.learnings/LEARNINGS.md`:
+Append to `C:\Users\thinkpad\.cursor\.learnings/LEARNINGS.md`:
 
 Every saved learning gets maintenance fields at capture, even if never promoted.
 Use [references/context-maintenance.md](references/context-maintenance.md); keep unknowns explicit.
@@ -85,7 +87,7 @@ Specific fix or improvement to make
 
 ### Error Entry
 
-Append to `.learnings/ERRORS.md`:
+Append to `C:\Users\thinkpad\.cursor\.learnings/ERRORS.md`:
 
 ```markdown
 ## [ERR-YYYYMMDD-XXX] skill_or_command_name
@@ -121,7 +123,7 @@ If identifiable, what might resolve this
 
 ### Feature Request Entry
 
-Append to `.learnings/FEATURE_REQUESTS.md`:
+Append to `C:\Users\thinkpad\.cursor\.learnings/FEATURE_REQUESTS.md`:
 
 ```markdown
 ## [FEAT-YYYYMMDD-XXX] capability_name
@@ -272,7 +274,7 @@ Skill edits/retirement need explicit scoped approval, even without `context-deca
 
 If logging something similar to an existing entry:
 
-1. **Search first**: `grep -r "keyword" .learnings/`
+1. **Search first**: `grep -r "keyword" C:\Users\thinkpad\.cursor\.learnings/`
 2. **Link entries**: Add `**See Also**: ERR-20250110-001` in Metadata
 3. **Bump priority** if issue keeps recurring
 4. **Consider systemic fix (in ladder order)**:
@@ -289,8 +291,8 @@ skill and turn them into durable constraints or prompt guidance.
 
 1. Read `simplify_and_harden.learning_loop.candidates` from the task summary.
 2. For each candidate, use `pattern_key` as the stable dedupe key.
-3. Search `.learnings/LEARNINGS.md` for an existing entry with that key:
-   - `grep -n "Pattern-Key: <pattern_key>" .learnings/LEARNINGS.md`
+3. Search `C:\Users\thinkpad\.cursor\.learnings/LEARNINGS.md` for an existing entry with that key:
+   - `grep -n "Pattern-Key: <pattern_key>" C:\Users\thinkpad\.cursor\.learnings/LEARNINGS.md`
 4. If found:
    - Increment `Recurrence-Count`
    - Update `Last-Seen`
@@ -316,7 +318,7 @@ When prose is required, write short prevention rules (what to do before/while co
 
 ## Periodic Review
 
-Review `.learnings/` at natural breakpoints:
+Review `C:\Users\thinkpad\.cursor\.learnings/` at natural breakpoints:
 
 ### When to Review
 - Before starting a new major task
@@ -327,13 +329,13 @@ Review `.learnings/` at natural breakpoints:
 ### Quick Status Check
 ```bash
 # Count pending items
-grep -h "Status\*\*: pending" .learnings/*.md | wc -l
+grep -h "Status\*\*: pending" C:\Users\thinkpad\.cursor\.learnings/*.md | wc -l
 
 # List pending high-priority items
-grep -B5 "Priority\*\*: high" .learnings/*.md | grep "^## \["
+grep -B5 "Priority\*\*: high" C:\Users\thinkpad\.cursor\.learnings/*.md | grep "^## \["
 
 # Find learnings for a specific area
-grep -l "Area\*\*: backend" .learnings/*.md
+grep -l "Area\*\*: backend" C:\Users\thinkpad\.cursor\.learnings/*.md
 ```
 
 ### Review Actions
@@ -410,7 +412,7 @@ Use to filter learnings by codebase region:
 
 **Keep learnings local** (per-developer):
 ```gitignore
-.learnings/
+C:\Users\thinkpad\.cursor\.learnings/
 ```
 
 **Track learnings in repo** (team-wide):
@@ -418,8 +420,8 @@ Don't add to .gitignore - learnings become shared knowledge.
 
 **Hybrid** (track templates, ignore entries):
 ```gitignore
-.learnings/*.md
-!.learnings/.gitkeep
+C:\Users\thinkpad\.cursor\.learnings/*.md
+!C:\Users\thinkpad\.cursor\.learnings/.gitkeep
 ```
 
 ## Hook Integration
@@ -505,9 +507,9 @@ Regardless of agent, apply self-improvement when you:
 
 For Copilot users, add this to your prompts when relevant:
 
-> After completing this task, evaluate if any learnings should be logged to `.learnings/` using the self-improvement skill format.
+> After completing this task, evaluate if any learnings should be logged to `C:\Users\thinkpad\.cursor\.learnings/` using the self-improvement skill format.
 
 Or use quick prompts:
 - "Log this to learnings"
 - "Create a skill from this solution"
-- "Check .learnings/ for related issues"
+- "Check C:\Users\thinkpad\.cursor\.learnings/ for related issues"

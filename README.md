@@ -14,6 +14,10 @@
 
 用命令行浏览哔哩哔哩：查视频、搜内容、看 UP 主、热榜、动态、收藏，以及点赞、投币、三连等互动。给 AI Agent 优先输出 YAML，总结视频时先拉字幕。上游仓库：https://github.com/jackwener/bilibili-cli
 
+## bro
+
+把上一则回复改成白话重讲，去掉术语，像人跟人说话。只在用户点名，或讨论中用户表示没听懂时运行。库内路径：`skills/bro/`。`html-presentation` 内另有一份：`skills/html-presentation/bro/`。上游仓库：https://github.com/backnotprop/pstack
+
 ## design-to-motion
 
 把静态设计稿做成像素级还原的动画展示：先复刻成 HTML，从空状态加载进来，再让图表、列表等视觉元素循环演示自己的功能，并导出 MP4 和 GIF。可用于 Figma 帧、截图、仪表盘、卡片组或应用界面；不负责产品内的 hover、菜单和 toast。库内路径：`skills/design-to-motion/`。上游为原仓库最后公开提交：https://github.com/elayadesign/ai-design-skills/tree/5e578402da175cdc539c900e4b09ceecfadcb37c/skills/design-to-motion
@@ -33,6 +37,10 @@
 ## grilling
 
 围绕计划、决定或想法持续追问，直到设计树上每一支都已拍板。它是 `grill-me` 背后的访谈原语；问事实由助手自己查，做决定留给用户，未确认共识前不执行。库内路径：`skills/needs-design-skills/grilling/`。上游仓库：https://github.com/mattpocock/skills
+
+## html-presentation
+
+把课程小组汇报做成可全屏放映的 HTML。默认用户是组长，一开始没有支撑观点的材料。先确定用户负责的部分并写 briefing，等用户说「开始讨论」后再用 grilling 敲定要点、逻辑、上页内容和文献支撑。原文优先保存为 Markdown。确认后才做页。讨论用中文；课件和参考文献原词可保留，后面用括号补中文。讲解逻辑链时，先写中文稿，再按 `unslop` 清句子，再按 `bro` 改成白话后输出。库内路径：`skills/html-presentation/`。
 
 ## in-your-own-words
 
@@ -104,6 +112,10 @@
 
 创建新 skill、修改现有 skill，并在需要时评估 skill 表现。本工作区从 0 创建、把非 GitHub 网页写成 skill、或更新已有 skill 时默认使用它；除非用户明确要求，否则不自动写测试用例、不做有无 skill 的对照评估，也不优化 description。库内路径：`skills/skill-creator/`。上游仓库：https://github.com/anthropics/skills
 
+## teach
+
+在单独的学习目录里，跨多次会话教你一门知识或技能。它会先问清学习目标，再根据可信资料写出短 HTML 课、速查页和学习记录，方便下次接着学。只在用户点名 `/teach` 时运行。库内路径：`skills/teach/`。上游仓库：https://github.com/mattpocock/skills
+
 ## to-spec
 
 把已经讨论清楚的内容综合成一份规格，并发布到项目的 issue 跟踪处。它不再重新访谈，只记录已经拍板的决定。库内路径：`skills/needs-design-skills/to-spec/`。上游仓库：https://github.com/mattpocock/skills
@@ -111,3 +123,7 @@
 ## to-tickets
 
 把计划、规格或当前对话拆成一组可独立验收的竖切工单，并写明互相阻塞关系。发布前会先请用户确认粒度和依赖。库内路径：`skills/needs-design-skills/to-tickets/`。上游仓库：https://github.com/mattpocock/skills
+
+## unslop
+
+删掉文字里的 AI 腔、套话和含糊说法，保留原意和语气。只在用户点名，或讨论中需要清句子时运行。库内路径：`skills/unslop/`。`html-presentation` 内另有一份：`skills/html-presentation/unslop/`。上游仓库：https://github.com/backnotprop/pstack
