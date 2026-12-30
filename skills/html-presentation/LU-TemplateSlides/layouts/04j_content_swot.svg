@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720"
+  font-family="Calibri, sans-serif"
+  data-pptx-master="lu_orm502_master" data-pptx-master-name="Lingnan ORM 502"
+  data-pptx-layout="swot" data-pptx-layout-name="SWOT">
+<rect id="master-background" x="0" y="0" width="1280" height="720" fill="#FFFFFF" stroke="none" data-pptx-layer="master" data-pptx-editable="false"/>
+<rect id="master-top-rule" x="0" y="0" width="1280" height="6" fill="#E31E27" stroke="none" data-pptx-layer="master" data-pptx-editable="false"/>
+<image id="master-signature" x="48" y="16" width="210" height="65" href="../images/LU_StdSignature_FullColour.jpg" preserveAspectRatio="xMidYMid meet" data-pptx-layer="master" data-pptx-editable="false"/>
+<image id="master-tagline" x="1010" y="16" width="222" height="59.6" href="../images/Tagline.png" preserveAspectRatio="xMidYMid meet" data-pptx-layer="master" data-pptx-editable="false"/>
+<rect id="master-footer" x="0" y="680" width="1280" height="40" fill="#E31E27" stroke="none" data-pptx-layer="master" data-pptx-editable="false"/>
+<image id="master-emblem" x="24" y="686" width="28" height="28" href="../images/Lingnan_Emblem.jpg" preserveAspectRatio="xMidYMid meet" data-pptx-layer="master" data-pptx-editable="false"/>
+<text id="master-footer-label" x="62" y="708" fill="#FFFFFF" font-size="16" data-pptx-layer="master" data-pptx-editable="false">LINGNAN UNIVERSITY</text>
+<rect id="title-rule" x="64" y="228" width="56" height="4" fill="#E31E27" stroke="none" data-pptx-layer="layout" data-pptx-editable="false"/>
+<rect id="swot-v" x="640" y="248" width="1" height="384" fill="#BCBDC1" stroke="none" data-pptx-layer="layout" data-pptx-editable="false"/>
+<rect id="swot-h" x="64" y="440" width="1152" height="1" fill="#BCBDC1" stroke="none" data-pptx-layer="layout" data-pptx-editable="false"/>
+<g id="page-title-slot" data-pptx-placeholder="title" data-pptx-bounds="64 96 1152 124">
+  <text id="page-title-slot-carrier" data-pptx-carrier="true" x="64" y="138.24" fill="#181818" font-size="48" font-weight="bold">{{PAGE_TITLE}}</text>
+</g>
+<g id="strengths-title" data-pptx-placeholder="body" data-pptx-idx="1" data-pptx-bounds="80 260 548 52">
+  <text id="strengths-title-carrier" data-pptx-carrier="true" x="80" y="292.85" fill="#181818" font-size="37.33" font-weight="bold">{{STRENGTHS}}</text>
+</g>
+<g id="strengths-notes" data-pptx-placeholder="body" data-pptx-idx="2" data-pptx-bounds="80 316 548 108">
+  <text id="strengths-notes-carrier" data-pptx-carrier="true" x="80" y="344.16" fill="#181818" font-size="32">{{STRENGTHS_NOTES}}</text>
+</g>
+<g id="weaknesses-title" data-pptx-placeholder="body" data-pptx-idx="3" data-pptx-bounds="672 260 548 52">
+  <text id="weaknesses-title-carrier" data-pptx-carrier="true" x="672" y="292.85" fill="#181818" font-size="37.33" font-weight="bold">{{WEAKNESSES}}</text>
+</g>
+<g id="weaknesses-notes" data-pptx-placeholder="body" data-pptx-idx="4" data-pptx-bounds="672 316 548 108">
+  <text id="weaknesses-notes-carrier" data-pptx-carrier="true" x="672" y="344.16" fill="#181818" font-size="32">{{WEAKNESSES_NOTES}}</text>
+</g>
+<g id="opportunities-title" data-pptx-placeholder="body" data-pptx-idx="5" data-pptx-bounds="80 464 548 52">
+  <text id="opportunities-title-carrier" data-pptx-carrier="true" x="80" y="496.85" fill="#181818" font-size="37.33" font-weight="bold">{{OPPORTUNITIES}}</text>
+</g>
+<g id="opportunities-notes" data-pptx-placeholder="body" data-pptx-idx="6" data-pptx-bounds="80 520 548 108">
+  <text id="opportunities-notes-carrier" data-pptx-carrier="true" x="80" y="548.16" fill="#181818" font-size="32">{{OPPORTUNITIES_NOTES}}</text>
+</g>
+<g id="threats-title" data-pptx-placeholder="body" data-pptx-idx="7" data-pptx-bounds="672 464 548 52">
+  <text id="threats-title-carrier" data-pptx-carrier="true" x="672" y="496.85" fill="#181818" font-size="37.33" font-weight="bold">{{THREATS}}</text>
+</g>
+<g id="threats-notes" data-pptx-placeholder="body" data-pptx-idx="8" data-pptx-bounds="672 520 548 108">
+  <text id="threats-notes-carrier" data-pptx-carrier="true" x="672" y="548.16" fill="#181818" font-size="32">{{THREATS_NOTES}}</text>
+</g>
+<g id="source-slot" data-pptx-placeholder="body" data-pptx-idx="9" data-pptx-bounds="64 640 1152 32">
+  <text id="source-slot-carrier" data-pptx-carrier="true" x="64" y="654.08" fill="#75797C" font-size="16">{{SOURCE}}</text>
+</g>
+</svg>

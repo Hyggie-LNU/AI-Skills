@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720"
+  font-family="Calibri, sans-serif"
+  data-pptx-master="lu_orm502_master" data-pptx-master-name="Lingnan ORM 502"
+  data-pptx-layout="metrics" data-pptx-layout-name="Three Metrics">
+<rect id="master-background" x="0" y="0" width="1280" height="720" fill="#FFFFFF" stroke="none" data-pptx-layer="master" data-pptx-editable="false"/>
+<rect id="master-top-rule" x="0" y="0" width="1280" height="6" fill="#E31E27" stroke="none" data-pptx-layer="master" data-pptx-editable="false"/>
+<image id="master-signature" x="48" y="16" width="210" height="65" href="../images/LU_StdSignature_FullColour.jpg" preserveAspectRatio="xMidYMid meet" data-pptx-layer="master" data-pptx-editable="false"/>
+<image id="master-tagline" x="1010" y="16" width="222" height="59.6" href="../images/Tagline.png" preserveAspectRatio="xMidYMid meet" data-pptx-layer="master" data-pptx-editable="false"/>
+<rect id="master-footer" x="0" y="680" width="1280" height="40" fill="#E31E27" stroke="none" data-pptx-layer="master" data-pptx-editable="false"/>
+<image id="master-emblem" x="24" y="686" width="28" height="28" href="../images/Lingnan_Emblem.jpg" preserveAspectRatio="xMidYMid meet" data-pptx-layer="master" data-pptx-editable="false"/>
+<text id="master-footer-label" x="62" y="708" fill="#FFFFFF" font-size="16" data-pptx-layer="master" data-pptx-editable="false">LINGNAN UNIVERSITY</text>
+<rect id="title-rule" x="64" y="228" width="56" height="4" fill="#E31E27" stroke="none" data-pptx-layer="layout" data-pptx-editable="false"/>
+<rect id="metric-rule-1" x="64" y="412" width="72" height="4" fill="#E31E27" stroke="none" data-pptx-layer="layout" data-pptx-editable="false"/>
+<rect id="metric-rule-2" x="460" y="412" width="72" height="4" fill="#E31E27" stroke="none" data-pptx-layer="layout" data-pptx-editable="false"/>
+<rect id="metric-rule-3" x="856" y="412" width="72" height="4" fill="#E31E27" stroke="none" data-pptx-layer="layout" data-pptx-editable="false"/>
+<g id="page-title-slot" data-pptx-placeholder="title" data-pptx-bounds="64 96 1152 124">
+  <text id="page-title-slot-carrier" data-pptx-carrier="true" x="64" y="138.24" fill="#181818" font-size="48" font-weight="bold">{{PAGE_TITLE}}</text>
+</g>
+<g id="metric-value-1" data-pptx-placeholder="body" data-pptx-idx="1" data-pptx-bounds="64 280 360 120">
+  <text id="metric-value-1-carrier" data-pptx-carrier="true" x="64" y="355.09" fill="#E31E27" font-size="85.33" font-weight="bold">{{METRIC_1}}</text>
+</g>
+<g id="metric-label-1" data-pptx-placeholder="body" data-pptx-idx="2" data-pptx-bounds="64 432 360 120">
+  <text id="metric-label-1-carrier" data-pptx-carrier="true" x="64" y="460.16" fill="#181818" font-size="32">{{METRIC_1_LABEL}}</text>
+</g>
+<g id="metric-value-2" data-pptx-placeholder="body" data-pptx-idx="3" data-pptx-bounds="460 280 360 120">
+  <text id="metric-value-2-carrier" data-pptx-carrier="true" x="460" y="355.09" fill="#E31E27" font-size="85.33" font-weight="bold">{{METRIC_2}}</text>
+</g>
+<g id="metric-label-2" data-pptx-placeholder="body" data-pptx-idx="4" data-pptx-bounds="460 432 360 120">
+  <text id="metric-label-2-carrier" data-pptx-carrier="true" x="460" y="460.16" fill="#181818" font-size="32">{{METRIC_2_LABEL}}</text>
+</g>
+<g id="metric-value-3" data-pptx-placeholder="body" data-pptx-idx="5" data-pptx-bounds="856 280 360 120">
+  <text id="metric-value-3-carrier" data-pptx-carrier="true" x="856" y="355.09" fill="#E31E27" font-size="85.33" font-weight="bold">{{METRIC_3}}</text>
+</g>
+<g id="metric-label-3" data-pptx-placeholder="body" data-pptx-idx="6" data-pptx-bounds="856 432 360 120">
+  <text id="metric-label-3-carrier" data-pptx-carrier="true" x="856" y="460.16" fill="#181818" font-size="32">{{METRIC_3_LABEL}}</text>
+</g>
+<g id="source-slot" data-pptx-placeholder="body" data-pptx-idx="7" data-pptx-bounds="64 640 1152 32">
+  <text id="source-slot-carrier" data-pptx-carrier="true" x="64" y="654.08" fill="#75797C" font-size="16">{{SOURCE}}</text>
+</g>
+</svg>

@@ -40,7 +40,7 @@
 
 ## html-presentation
 
-把课程小组汇报做成可全屏放映的 HTML。默认用户是组长，一开始没有支撑观点的材料。先确定用户负责的部分并写 briefing，等用户说「开始讨论」后再用 grilling 敲定要点、逻辑、上页内容和文献支撑。原文优先保存为 Markdown。确认后才做页。讨论用中文；课件和参考文献原词可保留，后面用括号补中文。讲解逻辑链时，先写中文稿，再按 `unslop` 清句子，再按 `bro` 改成白话后输出。库内路径：`skills/html-presentation/`。
+把课程小组汇报做成可全屏放映的 HTML。默认用户是组长，一开始没有支撑观点的材料。先确定用户负责的部分并写 briefing，等用户说「开始讨论」后再用 grilling 敲定要点、逻辑、文献支撑、上页内容和呈现形式。讨论规则和审美规则分别记在 `learnings/discussion-ability.md` 与 `learnings/aesthetic-ability.md`，随 skill 一起发布。本 skill 不限定岭南大学使用者。上页内容敲定后，讨论呈现形式时先问是否使用作者陳煦苓同学提供的岭南大学 Slides 模板 `LU-TemplateSlides/`。讨论上页内容时同步讨论呈现形式。原文优先保存为 Markdown。确认后才做页。讨论用中文；课件和参考文献原词可保留，后面用括号补中文。讲解逻辑链时，先写中文稿，再按 `unslop` 清句子，再按 `bro` 改成白话后输出。库内路径：`skills/html-presentation/`。
 
 ## in-your-own-words
 

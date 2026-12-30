@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720"
+  font-family="Calibri, sans-serif"
+  data-pptx-master="lu_orm502_master" data-pptx-master-name="Lingnan ORM 502"
+  data-pptx-layout="points" data-pptx-layout-name="Numbered Points">
+<rect id="master-background" x="0" y="0" width="1280" height="720" fill="#FFFFFF" stroke="none" data-pptx-layer="master" data-pptx-editable="false"/>
+<rect id="master-top-rule" x="0" y="0" width="1280" height="6" fill="#E31E27" stroke="none" data-pptx-layer="master" data-pptx-editable="false"/>
+<image id="master-signature" x="48" y="16" width="210" height="65" href="../images/LU_StdSignature_FullColour.jpg" preserveAspectRatio="xMidYMid meet" data-pptx-layer="master" data-pptx-editable="false"/>
+<image id="master-tagline" x="1010" y="16" width="222" height="59.6" href="../images/Tagline.png" preserveAspectRatio="xMidYMid meet" data-pptx-layer="master" data-pptx-editable="false"/>
+<rect id="master-footer" x="0" y="680" width="1280" height="40" fill="#E31E27" stroke="none" data-pptx-layer="master" data-pptx-editable="false"/>
+<image id="master-emblem" x="24" y="686" width="28" height="28" href="../images/Lingnan_Emblem.jpg" preserveAspectRatio="xMidYMid meet" data-pptx-layer="master" data-pptx-editable="false"/>
+<text id="master-footer-label" x="62" y="708" fill="#FFFFFF" font-size="16" data-pptx-layer="master" data-pptx-editable="false">LINGNAN UNIVERSITY</text>
+<rect id="title-rule" x="64" y="228" width="56" height="4" fill="#E31E27" stroke="none" data-pptx-layer="layout" data-pptx-editable="false"/>
+<rect id="point-mark-1" x="64" y="276" width="10" height="10" fill="#E31E27" stroke="none" data-pptx-layer="layout" data-pptx-editable="false"/>
+<rect id="point-mark-2" x="64" y="372" width="10" height="10" fill="#E31E27" stroke="none" data-pptx-layer="layout" data-pptx-editable="false"/>
+<rect id="point-mark-3" x="64" y="468" width="10" height="10" fill="#E31E27" stroke="none" data-pptx-layer="layout" data-pptx-editable="false"/>
+<rect id="point-mark-4" x="64" y="564" width="10" height="10" fill="#E31E27" stroke="none" data-pptx-layer="layout" data-pptx-editable="false"/>
+<g id="page-title-slot" data-pptx-placeholder="title" data-pptx-bounds="64 96 1152 124">
+  <text id="page-title-slot-carrier" data-pptx-carrier="true" x="64" y="138.24" fill="#181818" font-size="48" font-weight="bold">{{PAGE_TITLE}}</text>
+</g>
+<g id="point-slot-1" data-pptx-placeholder="body" data-pptx-idx="1" data-pptx-bounds="92 248 1124 88">
+  <text id="point-slot-1-carrier" data-pptx-carrier="true" x="92" y="276.16" fill="#181818" font-size="32">{{POINT_1}}</text>
+</g>
+<g id="point-slot-2" data-pptx-placeholder="body" data-pptx-idx="2" data-pptx-bounds="92 344 1124 88">
+  <text id="point-slot-2-carrier" data-pptx-carrier="true" x="92" y="372.16" fill="#181818" font-size="32">{{POINT_2}}</text>
+</g>
+<g id="point-slot-3" data-pptx-placeholder="body" data-pptx-idx="3" data-pptx-bounds="92 440 1124 88">
+  <text id="point-slot-3-carrier" data-pptx-carrier="true" x="92" y="468.16" fill="#181818" font-size="32">{{POINT_3}}</text>
+</g>
+<g id="point-slot-4" data-pptx-placeholder="body" data-pptx-idx="4" data-pptx-bounds="92 536 1124 88">
+  <text id="point-slot-4-carrier" data-pptx-carrier="true" x="92" y="564.16" fill="#181818" font-size="32">{{POINT_4}}</text>
+</g>
+<g id="source-slot" data-pptx-placeholder="body" data-pptx-idx="5" data-pptx-bounds="64 640 1152 32">
+  <text id="source-slot-carrier" data-pptx-carrier="true" x="64" y="654.08" fill="#75797C" font-size="16">{{SOURCE}}</text>
+</g>
+</svg>

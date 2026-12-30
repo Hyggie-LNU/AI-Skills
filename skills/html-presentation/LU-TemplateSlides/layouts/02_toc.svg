@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720"
+  font-family="Calibri, sans-serif"
+  data-pptx-master="lu_orm502_master" data-pptx-master-name="Lingnan ORM 502"
+  data-pptx-layout="agenda" data-pptx-layout-name="Session Plan">
+<rect id="master-background" x="0" y="0" width="1280" height="720" fill="#FFFFFF" stroke="none" data-pptx-layer="master" data-pptx-editable="false"/>
+<rect id="master-top-rule" x="0" y="0" width="1280" height="6" fill="#E31E27" stroke="none" data-pptx-layer="master" data-pptx-editable="false"/>
+<image id="master-signature" x="48" y="16" width="210" height="65" href="../images/LU_StdSignature_FullColour.jpg" preserveAspectRatio="xMidYMid meet" data-pptx-layer="master" data-pptx-editable="false"/>
+<image id="master-tagline" x="1010" y="16" width="222" height="59.6" href="../images/Tagline.png" preserveAspectRatio="xMidYMid meet" data-pptx-layer="master" data-pptx-editable="false"/>
+<rect id="master-footer" x="0" y="680" width="1280" height="40" fill="#E31E27" stroke="none" data-pptx-layer="master" data-pptx-editable="false"/>
+<image id="master-emblem" x="24" y="686" width="28" height="28" href="../images/Lingnan_Emblem.jpg" preserveAspectRatio="xMidYMid meet" data-pptx-layer="master" data-pptx-editable="false"/>
+<text id="master-footer-label" x="62" y="708" fill="#FFFFFF" font-size="16" data-pptx-layer="master" data-pptx-editable="false">LINGNAN UNIVERSITY</text>
+<rect id="title-rule" x="64" y="228" width="56" height="4" fill="#E31E27" stroke="none" data-pptx-layer="layout" data-pptx-editable="false"/>
+<rect id="agenda-spine" x="100" y="268" width="4" height="340" fill="#E31E27" stroke="none" data-pptx-layer="layout" data-pptx-editable="false"/>
+<rect id="agenda-line-1" x="124" y="308" width="1092" height="1" fill="#BCBDC1" stroke="none" data-pptx-layer="layout" data-pptx-editable="false"/>
+<rect id="agenda-line-2" x="124" y="372" width="1092" height="1" fill="#BCBDC1" stroke="none" data-pptx-layer="layout" data-pptx-editable="false"/>
+<rect id="agenda-line-3" x="124" y="436" width="1092" height="1" fill="#BCBDC1" stroke="none" data-pptx-layer="layout" data-pptx-editable="false"/>
+<rect id="agenda-line-4" x="124" y="500" width="1092" height="1" fill="#BCBDC1" stroke="none" data-pptx-layer="layout" data-pptx-editable="false"/>
+<rect id="agenda-line-5" x="124" y="564" width="1092" height="1" fill="#BCBDC1" stroke="none" data-pptx-layer="layout" data-pptx-editable="false"/>
+<g id="page-title-slot" data-pptx-placeholder="title" data-pptx-bounds="64 96 1152 124">
+  <text id="page-title-slot-carrier" data-pptx-carrier="true" x="64" y="138.24" fill="#181818" font-size="48" font-weight="bold">{{PAGE_TITLE}}</text>
+</g>
+<g id="agenda-title-1" data-pptx-placeholder="body" data-pptx-idx="1" data-pptx-bounds="124 252 860 56">
+  <text id="agenda-title-1-carrier" data-pptx-carrier="true" x="124" y="284.85" fill="#181818" font-size="37.33">{{TOC_ITEM_1_TITLE}}</text>
+</g>
+<g id="agenda-time-1" data-pptx-placeholder="body" data-pptx-idx="2" data-pptx-bounds="1000 252 200 56">
+  <text id="agenda-time-1-carrier" data-pptx-carrier="true" x="1200" y="280.16" fill="#75797C" font-size="32" text-anchor="end">{{TOC_ITEM_1_DESC}}</text>
+</g>
+<g id="agenda-title-2" data-pptx-placeholder="body" data-pptx-idx="3" data-pptx-bounds="124 316 860 56">
+  <text id="agenda-title-2-carrier" data-pptx-carrier="true" x="124" y="348.85" fill="#181818" font-size="37.33">{{TOC_ITEM_2_TITLE}}</text>
+</g>
+<g id="agenda-time-2" data-pptx-placeholder="body" data-pptx-idx="4" data-pptx-bounds="1000 316 200 56">
+  <text id="agenda-time-2-carrier" data-pptx-carrier="true" x="1200" y="344.16" fill="#75797C" font-size="32" text-anchor="end">{{TOC_ITEM_2_DESC}}</text>
+</g>
+<g id="agenda-title-3" data-pptx-placeholder="body" data-pptx-idx="5" data-pptx-bounds="124 380 860 56">
+  <text id="agenda-title-3-carrier" data-pptx-carrier="true" x="124" y="412.85" fill="#181818" font-size="37.33">{{TOC_ITEM_3_TITLE}}</text>
+</g>
+<g id="agenda-time-3" data-pptx-placeholder="body" data-pptx-idx="6" data-pptx-bounds="1000 380 200 56">
+  <text id="agenda-time-3-carrier" data-pptx-carrier="true" x="1200" y="408.16" fill="#75797C" font-size="32" text-anchor="end">{{TOC_ITEM_3_DESC}}</text>
+</g>
+<g id="agenda-title-4" data-pptx-placeholder="body" data-pptx-idx="7" data-pptx-bounds="124 444 860 56">
+  <text id="agenda-title-4-carrier" data-pptx-carrier="true" x="124" y="476.85" fill="#181818" font-size="37.33">{{TOC_ITEM_4_TITLE}}</text>
+</g>
+<g id="agenda-time-4" data-pptx-placeholder="body" data-pptx-idx="8" data-pptx-bounds="1000 444 200 56">
+  <text id="agenda-time-4-carrier" data-pptx-carrier="true" x="1200" y="472.16" fill="#75797C" font-size="32" text-anchor="end">{{TOC_ITEM_4_DESC}}</text>
+</g>
+<g id="agenda-title-5" data-pptx-placeholder="body" data-pptx-idx="9" data-pptx-bounds="124 508 860 56">
+  <text id="agenda-title-5-carrier" data-pptx-carrier="true" x="124" y="540.85" fill="#181818" font-size="37.33">{{TOC_ITEM_5_TITLE}}</text>
+</g>
+<g id="agenda-time-5" data-pptx-placeholder="body" data-pptx-idx="10" data-pptx-bounds="1000 508 200 56">
+  <text id="agenda-time-5-carrier" data-pptx-carrier="true" x="1200" y="536.16" fill="#75797C" font-size="32" text-anchor="end">{{TOC_ITEM_5_DESC}}</text>
+</g>
+<g id="agenda-title-6" data-pptx-placeholder="body" data-pptx-idx="11" data-pptx-bounds="124 572 860 56">
+  <text id="agenda-title-6-carrier" data-pptx-carrier="true" x="124" y="604.85" fill="#181818" font-size="37.33">{{TOC_ITEM_6_TITLE}}</text>
+</g>
+<g id="agenda-time-6" data-pptx-placeholder="body" data-pptx-idx="12" data-pptx-bounds="1000 572 200 56">
+  <text id="agenda-time-6-carrier" data-pptx-carrier="true" x="1200" y="600.16" fill="#75797C" font-size="32" text-anchor="end">{{TOC_ITEM_6_DESC}}</text>
+</g>
+</svg>

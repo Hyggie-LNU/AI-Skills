@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720"
+  font-family="Calibri, sans-serif"
+  data-pptx-master="lu_orm502_master" data-pptx-master-name="Lingnan ORM 502"
+  data-pptx-layout="close" data-pptx-layout-name="Close">
+<rect id="master-background" x="0" y="0" width="1280" height="720" fill="#FFFFFF" stroke="none" data-pptx-layer="master" data-pptx-editable="false"/>
+<rect id="master-top-rule" x="0" y="0" width="1280" height="6" fill="#E31E27" stroke="none" data-pptx-layer="master" data-pptx-editable="false"/>
+<image id="master-signature" x="48" y="16" width="210" height="65" href="../images/LU_StdSignature_FullColour.jpg" preserveAspectRatio="xMidYMid meet" data-pptx-layer="master" data-pptx-editable="false"/>
+<image id="master-tagline" x="1010" y="16" width="222" height="59.6" href="../images/Tagline.png" preserveAspectRatio="xMidYMid meet" data-pptx-layer="master" data-pptx-editable="false"/>
+<rect id="master-footer" x="0" y="680" width="1280" height="40" fill="#E31E27" stroke="none" data-pptx-layer="master" data-pptx-editable="false"/>
+<image id="master-emblem" x="24" y="686" width="28" height="28" href="../images/Lingnan_Emblem.jpg" preserveAspectRatio="xMidYMid meet" data-pptx-layer="master" data-pptx-editable="false"/>
+<text id="master-footer-label" x="62" y="708" fill="#FFFFFF" font-size="16" data-pptx-layer="master" data-pptx-editable="false">LINGNAN UNIVERSITY</text>
+<circle id="close-arc" cx="1160" cy="430" r="188" fill="#E31E27" fill-opacity="0.1" stroke="none" data-pptx-layer="layout" data-pptx-editable="false"/>
+<rect id="close-rule" x="64" y="356" width="72" height="4" fill="#E31E27" stroke="none" data-pptx-layer="layout" data-pptx-editable="false"/>
+<g id="close-title-slot" data-pptx-placeholder="title" data-pptx-bounds="64 200 860 140">
+  <text id="close-title-slot-carrier" data-pptx-carrier="true" x="64" y="256.32" fill="#181818" font-size="64" font-weight="bold">{{THANK_YOU}}</text>
+</g>
+<g id="close-subtitle-slot" data-pptx-placeholder="subtitle" data-pptx-idx="1" data-pptx-bounds="64 376 820 56">
+  <text id="close-subtitle-slot-carrier" data-pptx-carrier="true" x="64" y="408.85" fill="#75797C" font-size="37.33">{{ENDING_SUBTITLE}}</text>
+</g>
+<g id="close-contact-slot" data-pptx-placeholder="body" data-pptx-idx="2" data-pptx-bounds="64 452 820 96">
+  <text id="close-contact-slot-carrier" data-pptx-carrier="true" x="64" y="480.16" fill="#181818" font-size="32">{{CONTACT_INFO}}</text>
+</g>
+</svg>

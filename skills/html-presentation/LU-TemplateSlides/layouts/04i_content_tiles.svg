@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720"
+  font-family="Calibri, sans-serif"
+  data-pptx-master="lu_orm502_master" data-pptx-master-name="Lingnan ORM 502"
+  data-pptx-layout="tiles" data-pptx-layout-name="Four Tiles">
+<rect id="master-background" x="0" y="0" width="1280" height="720" fill="#FFFFFF" stroke="none" data-pptx-layer="master" data-pptx-editable="false"/>
+<rect id="master-top-rule" x="0" y="0" width="1280" height="6" fill="#E31E27" stroke="none" data-pptx-layer="master" data-pptx-editable="false"/>
+<image id="master-signature" x="48" y="16" width="210" height="65" href="../images/LU_StdSignature_FullColour.jpg" preserveAspectRatio="xMidYMid meet" data-pptx-layer="master" data-pptx-editable="false"/>
+<image id="master-tagline" x="1010" y="16" width="222" height="59.6" href="../images/Tagline.png" preserveAspectRatio="xMidYMid meet" data-pptx-layer="master" data-pptx-editable="false"/>
+<rect id="master-footer" x="0" y="680" width="1280" height="40" fill="#E31E27" stroke="none" data-pptx-layer="master" data-pptx-editable="false"/>
+<image id="master-emblem" x="24" y="686" width="28" height="28" href="../images/Lingnan_Emblem.jpg" preserveAspectRatio="xMidYMid meet" data-pptx-layer="master" data-pptx-editable="false"/>
+<text id="master-footer-label" x="62" y="708" fill="#FFFFFF" font-size="16" data-pptx-layer="master" data-pptx-editable="false">LINGNAN UNIVERSITY</text>
+<rect id="title-rule" x="64" y="228" width="56" height="4" fill="#E31E27" stroke="none" data-pptx-layer="layout" data-pptx-editable="false"/>
+<rect id="tile-mark-1" x="64" y="248" width="40" height="4" fill="#E31E27" stroke="none" data-pptx-layer="layout" data-pptx-editable="false"/>
+<rect id="tile-mark-2" x="648" y="248" width="40" height="4" fill="#E31E27" stroke="none" data-pptx-layer="layout" data-pptx-editable="false"/>
+<rect id="tile-mark-3" x="64" y="448" width="40" height="4" fill="#E31E27" stroke="none" data-pptx-layer="layout" data-pptx-editable="false"/>
+<rect id="tile-mark-4" x="648" y="448" width="40" height="4" fill="#E31E27" stroke="none" data-pptx-layer="layout" data-pptx-editable="false"/>
+<g id="page-title-slot" data-pptx-placeholder="title" data-pptx-bounds="64 96 1152 124">
+  <text id="page-title-slot-carrier" data-pptx-carrier="true" x="64" y="138.24" fill="#181818" font-size="48" font-weight="bold">{{PAGE_TITLE}}</text>
+</g>
+<g id="tile-title-1" data-pptx-placeholder="body" data-pptx-idx="1" data-pptx-bounds="64 264 568 52">
+  <text id="tile-title-1-carrier" data-pptx-carrier="true" x="64" y="296.85" fill="#181818" font-size="37.33" font-weight="bold">{{TILE_1_TITLE}}</text>
+</g>
+<g id="tile-body-1" data-pptx-placeholder="body" data-pptx-idx="2" data-pptx-bounds="64 324 568 100">
+  <text id="tile-body-1-carrier" data-pptx-carrier="true" x="64" y="352.16" fill="#181818" font-size="32">{{TILE_1}}</text>
+</g>
+<g id="tile-title-2" data-pptx-placeholder="body" data-pptx-idx="3" data-pptx-bounds="648 264 568 52">
+  <text id="tile-title-2-carrier" data-pptx-carrier="true" x="648" y="296.85" fill="#181818" font-size="37.33" font-weight="bold">{{TILE_2_TITLE}}</text>
+</g>
+<g id="tile-body-2" data-pptx-placeholder="body" data-pptx-idx="4" data-pptx-bounds="648 324 568 100">
+  <text id="tile-body-2-carrier" data-pptx-carrier="true" x="648" y="352.16" fill="#181818" font-size="32">{{TILE_2}}</text>
+</g>
+<g id="tile-title-3" data-pptx-placeholder="body" data-pptx-idx="5" data-pptx-bounds="64 464 568 52">
+  <text id="tile-title-3-carrier" data-pptx-carrier="true" x="64" y="496.85" fill="#181818" font-size="37.33" font-weight="bold">{{TILE_3_TITLE}}</text>
+</g>
+<g id="tile-body-3" data-pptx-placeholder="body" data-pptx-idx="6" data-pptx-bounds="64 524 568 100">
+  <text id="tile-body-3-carrier" data-pptx-carrier="true" x="64" y="552.16" fill="#181818" font-size="32">{{TILE_3}}</text>
+</g>
+<g id="tile-title-4" data-pptx-placeholder="body" data-pptx-idx="7" data-pptx-bounds="648 464 568 52">
+  <text id="tile-title-4-carrier" data-pptx-carrier="true" x="648" y="496.85" fill="#181818" font-size="37.33" font-weight="bold">{{TILE_4_TITLE}}</text>
+</g>
+<g id="tile-body-4" data-pptx-placeholder="body" data-pptx-idx="8" data-pptx-bounds="648 524 568 100">
+  <text id="tile-body-4-carrier" data-pptx-carrier="true" x="648" y="552.16" fill="#181818" font-size="32">{{TILE_4}}</text>
+</g>
+<g id="source-slot" data-pptx-placeholder="body" data-pptx-idx="9" data-pptx-bounds="64 640 1152 32">
+  <text id="source-slot-carrier" data-pptx-carrier="true" x="64" y="654.08" fill="#75797C" font-size="16">{{SOURCE}}</text>
+</g>
+</svg>
