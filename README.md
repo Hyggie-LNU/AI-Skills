@@ -8,7 +8,7 @@
 
 ## apple-design
 
-按 Apple 人机界面指南审查、改进 iOS、macOS 和跨平台界面，也可按 Apple 风格新建网页。会核对无障碍、平台惯例、视觉工艺、交互和文案，并给出可落到具体框架的修改建议。库内路径：`skills/frontend-aesthetic-skills/apple-design/`。上游仓库：https://github.com/dickwu/apple-design-skill
+按 Apple 人机界面指南审查、改进 iOS、macOS 和跨平台界面，也可按 Apple 风格新建网页。会核对无障碍、平台惯例、视觉工艺、交互和文案，并给出可落到具体框架的修改建议。库内路径：`skills/frontend-aesthetic-skills/apple-design/`。`html-presentation` 内另有一份：`skills/html-presentation/Auxiliary Skills/apple-design/`。上游仓库：https://github.com/dickwu/apple-design-skill
 
 ## bilibili-cli
 
@@ -16,7 +16,7 @@
 
 ## bro
 
-把上一则回复改成白话重讲，去掉术语，像人跟人说话。只在用户点名，或讨论中用户表示没听懂时运行。库内路径：`skills/bro/`。`html-presentation` 内另有一份：`skills/html-presentation/bro/`。上游仓库：https://github.com/backnotprop/pstack
+把上一则回复改成白话重讲，去掉术语，像人跟人说话。只在用户点名，或讨论中用户表示没听懂时运行。库内路径：`skills/bro/`。`html-presentation` 内另有一份：`skills/html-presentation/Auxiliary Skills/bro/`。上游仓库：https://github.com/backnotprop/pstack
 
 ## design-to-motion
 
@@ -36,11 +36,11 @@
 
 ## grilling
 
-围绕计划、决定或想法持续追问，直到设计树上每一支都已拍板。它是 `grill-me` 背后的访谈原语；问事实由助手自己查，做决定留给用户，未确认共识前不执行。库内路径：`skills/needs-design-skills/grilling/`。上游仓库：https://github.com/mattpocock/skills
+围绕计划、决定或想法持续追问，直到设计树上每一支都已拍板。它是 `grill-me` 背后的访谈原语；问事实由助手自己查，做决定留给用户，未确认共识前不执行。库内路径：`skills/needs-design-skills/grilling/`。`html-presentation` 内另有一份：`skills/html-presentation/Auxiliary Skills/grilling/`。上游仓库：https://github.com/mattpocock/skills
 
 ## html-presentation
 
-把课程小组汇报做成可全屏放映的 HTML。默认用户是组长，一开始没有支撑观点的材料。先确定用户负责的部分并写 briefing，等用户说「开始讨论」后再用 grilling 敲定要点、逻辑、文献支撑、上页内容和呈现形式。讨论规则和审美规则分别记在 `learnings/discussion-ability.md` 与 `learnings/aesthetic-ability.md`，随 skill 一起发布。本 skill 不限定岭南大学使用者。上页内容敲定后，讨论呈现形式时先问是否使用作者陳煦苓同学提供的岭南大学 Slides 模板 `LU-TemplateSlides/`。讨论上页内容时同步讨论呈现形式。原文优先保存为 Markdown。确认后才做页。讨论用中文；课件和参考文献原词可保留，后面用括号补中文。讲解逻辑链时，先写中文稿，再按 `unslop` 清句子，再按 `bro` 改成白话后输出。库内路径：`skills/html-presentation/`。
+把课程小组汇报做成可全屏放映的 HTML。默认用户是组长，一开始没有支撑观点的材料。先确定用户负责的部分并写 briefing，等用户说「开始讨论」后再用 grilling 敲定要点、逻辑、文献支撑、上页内容和呈现形式。讨论规则和审美规则分别记在 `learnings/discussion-ability.md` 与 `learnings/aesthetic-ability.md`，随 skill 一起发布。本 skill 不限定岭南大学使用者。讨论上页内容时按页给出完整建议，包括哪里需要图和搜索词，等用户拍板。拍板后先搜候选图，选定后再讨论呈现形式，并先问是否使用作者陳煦苓同学提供的岭南大学 Slides 模板 `LU-TemplateSlides/`。辅助 skill 放在 `Auxiliary Skills/`，当前收入 `grilling`、`bro`、`unslop`、`ppt-master-image-search`、`apple-design`。原文优先保存为 Markdown。确认后才做页。讨论用中文；课件和参考文献原词可保留，后面用括号补中文。讲解逻辑链时，先写中文稿，再按 `unslop` 清句子，再按 `bro` 改成白话后输出。库内路径：`skills/html-presentation/`。
 
 ## in-your-own-words
 
@@ -75,6 +75,10 @@
 ## ppt-master
 
 用来生成、重建、美化或改写可在 PowerPoint 里继续编辑的 PPTX。可根据 PDF、文档、图片、网页或文字做演示文稿，也可做模板填充、旁白、动画和课件类幻灯片。
+
+## ppt-master-image-search
+
+按搜索词在开放许可图库里搜图并下载，同时记下出处和许可。库内路径：`skills/html-presentation/Auxiliary Skills/ppt-master-image-search/`。Openverse 和 Wikimedia 不用密钥；配置 Pexels 或 Pixabay 密钥后会优先用这两家。适合给 slides 找菜单、价目牌、现场照片或其他视觉证据。
 
 ## presentation-slides
 
@@ -126,4 +130,4 @@
 
 ## unslop
 
-删掉文字里的 AI 腔、套话和含糊说法，保留原意和语气。只在用户点名，或讨论中需要清句子时运行。库内路径：`skills/unslop/`。`html-presentation` 内另有一份：`skills/html-presentation/unslop/`。上游仓库：https://github.com/backnotprop/pstack
+删掉文字里的 AI 腔、套话和含糊说法，保留原意和语气。只在用户点名，或讨论中需要清句子时运行。库内路径：`skills/unslop/`。`html-presentation` 内另有一份：`skills/html-presentation/Auxiliary Skills/unslop/`。上游仓库：https://github.com/backnotprop/pstack

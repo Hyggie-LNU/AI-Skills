@@ -11,7 +11,7 @@ description: >-
 
 把课程小组汇报做成可全屏放映的 HTML。默认用户是组长。组员 PPTX 转 HTML 以后再做；用户宣布之前不要做、也不要展开讨论。
 
-讨论前先读 [learnings/discussion-ability.md](learnings/discussion-ability.md)。讨论呈现形式和做页前先读 [learnings/aesthetic-ability.md](learnings/aesthetic-ability.md)。本 skill 不限定岭南大学使用者。上页内容敲定后，讨论呈现形式时先问是否使用作者陳煦苓同学提供的岭南大学 Slides 模板。用户选用后，做页前再读 [LU-TemplateSlides/design-spec.md](LU-TemplateSlides/design-spec.md) 和 [LU-TemplateSlides/字体字号规范.md](LU-TemplateSlides/字体字号规范.md)。
+讨论前先读 [learnings/discussion-ability.md](learnings/discussion-ability.md)。讨论上页内容、呈现形式和做页前先读 [learnings/aesthetic-ability.md](learnings/aesthetic-ability.md)。本 skill 不限定岭南大学使用者。上页内容和用图建议拍板、并选定图片后，讨论呈现形式时先问是否使用作者陳煦苓同学提供的岭南大学 Slides 模板。用户选用后，做页前再读 [LU-TemplateSlides/design-spec.md](LU-TemplateSlides/design-spec.md) 和 [LU-TemplateSlides/字体字号规范.md](LU-TemplateSlides/字体字号规范.md)。搜图、看候选和下载时，读并遵循 [Auxiliary Skills/ppt-master-image-search/SKILL.md](Auxiliary%20Skills/ppt-master-image-search/SKILL.md)。辅助 skill 都放在 [Auxiliary Skills/](Auxiliary%20Skills/)：`grilling`、`bro`、`unslop`、`ppt-master-image-search`、`apple-design`。讨论呈现形式和做页时，借鉴 Apple 审美则读并遵循 [Auxiliary Skills/apple-design/SKILL.md](Auxiliary%20Skills/apple-design/SKILL.md)。
 
 首次调用本 skill 时，先告诉用户下面这条工作流，再开始做事：
 
@@ -23,7 +23,7 @@ description: >-
    - 哪些观点需要文献支撑
    - 什么内容需要搬到slides上
    - 用什么样的形式呈现
-   要点只写听众要带走的结论和必须出现的内容块。具体分析项怎么选、为什么这样选，放到论证逻辑里讨论。讨论要搬到 slides 上的内容时，先读 `learnings/aesthetic-ability.md`，并同步讨论这些内容用什么形式呈现。上页内容敲定后，讨论呈现形式时先问是否使用作者陳煦苓同学提供的岭南大学 Slides 模板。
+   要点只写听众要带走的结论和必须出现的内容块。具体分析项怎么选、为什么这样选，放到论证逻辑里讨论。讨论要搬到 slides 上的内容时，先读 `learnings/aesthetic-ability.md`，按页给出完整建议，等用户拍板。要不要图、搜什么词，在这一步拍板。拍板后先搜候选图，用户选定后再讨论呈现形式，并先问是否使用作者陳煦苓同学提供的岭南大学 Slides 模板。
 4. 五件事拍板后，等用户确认讨论结果。讲稿由用户自己写。
 5. 确认后制作 `presentation.html`。
 6. 只检验用户负责正文的引用，对不上就停。
@@ -62,7 +62,7 @@ description: >-
 
 ### 3. 讨论
 
-用户说出「开始讨论」后，先读取并遵循 [learnings/discussion-ability.md](learnings/discussion-ability.md)，再读取并遵循 [grilling/SKILL.md](grilling/SKILL.md)。按 grilling 的轮次追问。第一次讨论时生成 `slides contents.md`。用户说「更新讨论结果」时才更新该文件。
+用户说出「开始讨论」后，先读取并遵循 [learnings/discussion-ability.md](learnings/discussion-ability.md)，再读取并遵循 [Auxiliary Skills/grilling/SKILL.md](Auxiliary%20Skills/grilling/SKILL.md)。按 grilling 的轮次追问。第一次讨论时生成 `slides contents.md`。用户说「更新讨论结果」时才更新该文件。
 
 讨论要依次敲定用户负责的部分这五件事：
 
@@ -78,11 +78,17 @@ description: >-
 - 论证逻辑写这些要点如何被讲出来：顺序、因果、对照，以及为支撑结论而选用的具体分析项。
 - 具体挑选哪些分析项、为什么挑这些项，属于论证逻辑，不属于要点。
 
-需要文献支撑时，搜索合适的下载渠道，并确定到哪里下载、支撑原文是什么。原文优先保存为 Markdown 到工作目录的 `sources/references/`，并记下官方 URL、文件名和日期；用户已提供的 PDF 课件可保留原件。图片下载到 `sources/images/`。下载失败、需要登录或找不到支撑原文时停下来问用户，不编造条目或原句。文献支撑先于 slides 内容和呈现形式讨论。
+需要文献支撑时，搜索合适的下载渠道，并确定到哪里下载、支撑原文是什么。原文优先保存为 Markdown 到工作目录的 `sources/references/`，并记下官方 URL、文件名和日期；用户已提供的 PDF 课件可保留原件。下载失败、需要登录或找不到支撑原文时停下来问用户，不编造条目或原句。文献支撑先于 slides 内容和呈现形式讨论。
 
 第一次出现需支撑的文献时创建 `References.md`，讨论中同步补全。只收用户这部分文献，按作者姓氏字典序编号。用户说「更新讨论结果」时，核对该文件与 `slides contents.md` 里的引用编号标注是否一致。标注写成 `[1]`、`[2]` 这种形式，号数对应 `References.md` 的条目，不特指某一条。
 
-讨论要搬到 slides 上的内容时，先读取并遵循 [learnings/aesthetic-ability.md](learnings/aesthetic-ability.md)，同步讨论这些内容用什么形式呈现。上页内容敲定后，讨论呈现形式时先问是否使用作者陳煦苓同学提供的岭南大学 Slides 模板，模板在 [LU-TemplateSlides/](LU-TemplateSlides/)。用户未选用时，不套用该模板的页眉页脚、颜色和版式。
+讨论要搬到 slides 上的内容时，先读取并遵循 [learnings/aesthetic-ability.md](learnings/aesthetic-ability.md)，按页给出完整建议，一次交齐用户负责部分的全部正文页。每页建议包括：上页内容；哪里必须用图、这张图要证明什么；搜索词、别名、`required_terms`、建议文件名；看图验收条件。构图、风格、主体是否完整、能否裁切，只作为看图验收，不写进搜索词。建议里不写横图或竖图偏好。只在图能证明本页要点，或能让两边对照被看见时，才建议用图。页上出现品牌名作为标题时，尽量建议下载该品牌商标图来代替文字。用户拍板前，这些只是建议，不写进 `slides contents.md`，也不搜、不下。
+
+向用户输出搜图建议时，仅搜图部分用表格。每页一张搜图表。列依次为：用途、搜索词、别名、required_terms、文件名。表格内不用反引号。上页内容、是否用图、看图验收仍用文字，不把整页都做成表格。
+
+用户拍板后，读取并遵循 [Auxiliary Skills/ppt-master-image-search/SKILL.md](Auxiliary%20Skills/ppt-master-image-search/SKILL.md)，先搜候选图给用户看。用户选定后，再下载到工作目录的 `sources/images/`。搜不到合格图就停下来问用户，请用户给 URL 或改呈现。不拿装饰图凑数。
+
+选定图片后，再讨论呈现形式：图的位置、大小、对照关系。讨论呈现形式时先问是否使用作者陳煦苓同学提供的岭南大学 Slides 模板，模板在 [LU-TemplateSlides/](LU-TemplateSlides/)。用户未选用时，不套用该模板的页眉页脚、颜色和版式。没选定图之前，不把版式定死。讨论组件、页面静态样式和动态效果时，读 [Auxiliary Skills/apple-design/SKILL.md](Auxiliary%20Skills/apple-design/SKILL.md)。
 
 ### 4. 确认讨论结果
 
@@ -90,7 +96,7 @@ description: >-
 
 ### 5. 制作 HTML
 
-确认后制作 HTML。交付单文件 `presentation.html`，图片内嵌。`sources/images/` 保留原件。做页前先读 [learnings/aesthetic-ability.md](learnings/aesthetic-ability.md)。用户选用岭南大学 Slides 模板时，再读 [LU-TemplateSlides/design-spec.md](LU-TemplateSlides/design-spec.md) 和 [LU-TemplateSlides/字体字号规范.md](LU-TemplateSlides/字体字号规范.md)，页眉页脚、颜色、版式和字号沿用 `LU-TemplateSlides/`。
+确认后制作 HTML。交付单文件 `presentation.html`，图片内嵌。`sources/images/` 保留原件。做页前先读 [learnings/aesthetic-ability.md](learnings/aesthetic-ability.md)，再读 [Auxiliary Skills/apple-design/SKILL.md](Auxiliary%20Skills/apple-design/SKILL.md)。用户选用岭南大学 Slides 模板时，再读 [LU-TemplateSlides/design-spec.md](LU-TemplateSlides/design-spec.md) 和 [LU-TemplateSlides/字体字号规范.md](LU-TemplateSlides/字体字号规范.md)，页眉页脚、颜色、版式和字号沿用 `LU-TemplateSlides/`。
 
 ### 6. 引用检验
 

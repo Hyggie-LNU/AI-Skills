@@ -57,6 +57,10 @@ venv/
 # Node
 node_modules/
 
+# apple-design local cache
+.cache/
+.omc/
+
 # ppt-master generated workspaces
 /projects/
 

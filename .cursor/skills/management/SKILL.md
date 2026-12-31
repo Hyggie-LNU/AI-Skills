@@ -17,13 +17,14 @@ description: >-
 - 工作区根目录：当前 `AI Skills` 目录。
 - 库内 skill：默认放在 `skills/<skill-name>/`。这里保存外部方案落地、自行新写、对话工作流整理、以及先入库后启用的 skill。
 - 用户可以指定一个类的 skills 库，放在 `skills` 文件夹下，路径为 `skills/<library-name>/`。该类库里的 skill 放在 `skills/<library-name>/<skill-name>/`。库文件夹名只用小写字母、数字、连字符。库文件夹本身不是 skill，不要在库根目录放 `SKILL.md`。用户未指定类库时，仍放在 `skills/<skill-name>/`。
+- 用户明确要求把 skill 放到当前 skill 目录下，或从现有 skill 拆出子 skill 并放进该 skill 目录时，放到该父 skill 目录下：`skills/<parent-skill>/<skill-name>/`。父 skill 若已在类库中，则放到 `skills/<library-name>/<parent-skill>/<skill-name>/`。这不是类库：父目录本身仍是 skill，保留自己的 `SKILL.md`。用户未这样指定时，不要把新 skill 嵌进另一个 skill。
 - 本工作区启用位置：`.cursor/skills/<skill-name>/` 或 `.agents/skills/<skill-name>/`。
 - Cursor 全局可见仓库：`~/.cursor/skills/<skill-name>/`。
 - 新建或改写 skill 时，skill 目录名必须与 `SKILL.md` 里的 `name` 一致，只用小写字母、数字、连字符。
-- 每次新增、更新或删除 skill 后，按名称字典序更新根目录 `README.md` 的中文说明。若 skill 在类库中，说明里写清库内路径。
+- 每次新增、更新或删除 skill 后，按名称字典序更新根目录 `README.md` 的中文说明。若 skill 在类库中，或嵌在另一个 skill 目录下，说明里写清库内路径。
 - 先判断用户要的是下面哪一种管理方式；一次只做一种，除非用户明确要求连续做。
 - 用户一次指定类库、多个 skill、上游来源，并要求入库或启用时，按同一类库批量做第 2 节和第 4 节。每个上游仓库只 clone 一次。全部 skill 落地并核对后，再统一更新 `README.md`，统一询问 `.gitignore`，统一复盘。
-- 定位库内 skill 时，同时查看 `skills/<skill-name>/` 和 `skills/*/<skill-name>/`。
+- 定位库内 skill 时，同时查看 `skills/<skill-name>/`、`skills/*/<skill-name>/` 和 `skills/*/*/<skill-name>/`。
 - 库内 skill 若尚未放到本工作区启用位置或全局仓库，当前对话不一定会自动加载它。试用或调用时，直接读取该 skill 实际所在目录下的 `SKILL.md`。
 - 从 0 创建 skill、把非 GitHub 仓库网址抓取到的内容写成 skill、或改现有 skill 时，默认读取并遵循 `skills/skill-creator/SKILL.md`。只做到起草或改写 skill 本身。用户没有明确要求时，不要写测试用例，不要对照有无该 skill 的运行结果做评估，也不要优化 `description` 以提高触发准确度。
 - 每次配置完成一个新的 skill 后，询问是否需要把该 skill 需要忽略的文件补充进 `.gitignore`。此时不要自行改 `.gitignore`。用户同意后，再按第 8 节检查；若需修改，先给出方案，等确认后再改。
@@ -52,7 +53,7 @@ description: >-
    3. 若 `git`、`curl` 或其他默认下载方式都失败，但本机另有工具仍能取到同一份上游 zip 或原始文件，改用那个工具继续下载。下载结果必须仍是上游原始 zip 或原始文件。
    4. zip 也失败，才逐个下载原始文件。
    5. 禁止把网页转成 Markdown 后的文本当作源文件落盘。那样会丢掉代码缩进和原始标记。
-4. 放到 `skills/<skill-name>/`，作为库内源文件。用户已指定类库时，放到 `skills/<library-name>/<skill-name>/`。
+4. 放到 `skills/<skill-name>/`，作为库内源文件。用户已指定类库时，放到 `skills/<library-name>/<skill-name>/`。用户已指定放到当前 skill 目录下时，放到该父 skill 目录下。
 5. 复制后核对文件清单；外部仓库再与上游做哈希比对。
 6. 保留 `LICENSE` 等许可文件。若 skill 目录里没有 `LICENSE`，从该上游仓库或插件根目录复制对应许可文件到这个 skill 目录。
 7. 在该 skill 目录或根目录 `README.md` 记下上游仓库原链接，方便以后复制和对照更新。
@@ -71,7 +72,7 @@ description: >-
 
 1. 读取并遵循 `skills/skill-creator/SKILL.md`，从 0 创建该 skill。已知信息不要重复问。
 2. 只做到起草并写出 skill 文件。用户没有明确要求时，不要写测试用例，不要对照有无该 skill 的运行结果做评估，也不要优化 `description` 以提高触发准确度。
-3. 在 `skills/<skill-name>/SKILL.md` 新建。用户已指定类库时，改在 `skills/<library-name>/<skill-name>/SKILL.md` 新建。
+3. 在 `skills/<skill-name>/SKILL.md` 新建。用户已指定类库时，改在 `skills/<library-name>/<skill-name>/SKILL.md` 新建。用户已指定放到当前 skill 目录下，或要求从现有 skill 拆出子 skill 并放进该 skill 目录时，改在该父 skill 目录下新建。
 4. 只写这个 skill 必需的说明；需要时再加 `scripts/`、`references/`。
 5. 更新 `README.md`。
 6. 若用户要求在本工作区启用，按第 4 节把完整 skill 目录复制到本工作区启用位置。工作区保留 `skills/` 原件，作为继续编辑的源。
@@ -116,7 +117,7 @@ description: >-
 用户要把当前或刚才对话里的工作流做成 skill 时：
 
 1. 抽出可复用步骤、判断条件和产出，去掉一次性细节。
-2. 写成 `skills/<skill-name>/SKILL.md`。用户已指定类库时，改写成 `skills/<library-name>/<skill-name>/SKILL.md`。
+2. 写成 `skills/<skill-name>/SKILL.md`。用户已指定类库时，改写成 `skills/<library-name>/<skill-name>/SKILL.md`。用户已指定放到当前 skill 目录下时，改写到该父 skill 目录下。
 3. 更新 `README.md`。
 4. 若用户要求在本工作区启用，按第 4 节把完整 skill 目录复制到本工作区启用位置。工作区保留 `skills/` 原件，作为继续编辑的源。
 5. 未经用户要求，不要全局启用，也不要在本工作区启用。
